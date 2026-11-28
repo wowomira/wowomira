@@ -7,6 +7,7 @@ import argparse
 import html
 import json
 import os
+import unicodedata
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -16,15 +17,15 @@ API_BASE = "https://api.github.com"
 
 THEMES: dict[str, dict[str, str]] = {
     "dark": {
-        "bg_start": "#111216",
-        "bg_mid": "#17151A",
-        "bg_end": "#20161B",
+        "bg_start": "#14151A",
+        "bg_mid": "#19171D",
+        "bg_end": "#21181D",
         "border": "#FFFFFF",
-        "border_opacity": "0.10",
+        "border_opacity": "0.12",
         "accent": "#F43F5E",
         "accent_soft": "#FB7185",
         "title": "#F4F4F5",
-        "text": "#D4D4D8",
+        "text": "#E4E4E7",
         "muted": "#A1A1AA",
         "subtle": "#71717A",
         "track": "#27272A",
@@ -32,14 +33,14 @@ THEMES: dict[str, dict[str, str]] = {
     },
     "light": {
         "bg_start": "#FAF7F5",
-        "bg_mid": "#F4ECE8",
-        "bg_end": "#EDE0DA",
+        "bg_mid": "#F5EEEC",
+        "bg_end": "#EFE4DF",
         "border": "#1C1917",
-        "border_opacity": "0.08",
+        "border_opacity": "0.09",
         "accent": "#E11D48",
         "accent_soft": "#BE123C",
         "title": "#18181B",
-        "text": "#3F3F46",
+        "text": "#27272A",
         "muted": "#52525B",
         "subtle": "#71717A",
         "track": "#E4E4E7",
@@ -53,13 +54,32 @@ LANG_COLORS: dict[str, str] = {
     "CSS": "#F43F5E",
     "JavaScript": "#F59E0B",
     "TypeScript": "#3B82F6",
+    "PowerShell": "#0EA5E9",
     "Shell": "#10B981",
     "Dockerfile": "#06B6D4",
-    "Go": "#0EA5E9",
+    "Go": "#0284C7",
     "Rust": "#F97316",
     "C": "#64748B",
     "C++": "#8B5CF6",
 }
+
+
+def char_width(ch: str) -> int:
+    """Return approximate display width (2 for wide CJK chars, 1 otherwise)."""
+    return 2 if unicodedata.east_asian_width(ch) in ("W", "F") else 1
+
+
+def truncate_display(text: str, max_width: int) -> str:
+    """Truncate text cleanly by visual display width so CJK never overflows."""
+    width = 0
+    out: list[str] = []
+    for ch in text:
+        w = char_width(ch)
+        if width + w > max_width - 3:
+            return "".join(out).rstrip() + "..."
+        out.append(ch)
+        width += w
+    return text
 
 
 def github_get(path: str, token: str | None) -> Any:
@@ -155,20 +175,20 @@ def render_stats_svg(data: dict[str, Any], theme_name: str) -> str:
     ]
     row_svg = []
     for idx, (label, val) in enumerate(rows):
-        y = 74 + idx * 28
+        y = 78 + idx * 28
         row_svg.append(
-            f'<circle cx="28" cy="{y - 4}" r="3" fill="{t["accent"]}"/>'
-            f'<text x="42" y="{y}" fill="{t["text"]}" font-family="Segoe UI, system-ui, sans-serif" font-size="13.5" font-weight="500">{html.escape(label)}</text>'
-            f'<text x="432" y="{y}" fill="{t["title"]}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="end">{html.escape(val)}</text>'
+            f'<circle cx="28" cy="{y - 4.5}" r="3" fill="{t["accent"]}"/>'
+            f'<text x="42" y="{y}" fill="{t["text"]}" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="500">{html.escape(label)}</text>'
+            f'<text x="434" y="{y}" fill="{t["title"]}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14.5" font-weight="700" text-anchor="end">{html.escape(val)}</text>'
         )
 
     body = f"""
-  <rect x="24" y="24" width="28" height="3" rx="1.5" fill="{t['accent']}"/>
-  <text x="24" y="46" fill="{t['title']}" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">GitHub Overview</text>
-  <text x="432" y="45" fill="{t['subtle']}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" text-anchor="end">@{html.escape(data['username'])}</text>
+  <rect x="24" y="22" width="28" height="3" rx="1.5" fill="{t['accent']}"/>
+  <text x="24" y="45" fill="{t['title']}" font-family="Segoe UI, system-ui, sans-serif" font-size="16.5" font-weight="700">GitHub Overview</text>
+  <text x="434" y="44" fill="{t['subtle']}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="end">@{html.escape(data['username'])}</text>
   {"".join(row_svg)}
 """
-    return card_shell(460, 185, theme_name, f"statsBg_{theme_name}", body)
+    return card_shell(460, 188, theme_name, f"statsBg_{theme_name}", body)
 
 
 def render_langs_svg(data: dict[str, Any], theme_name: str) -> str:
@@ -184,7 +204,7 @@ def render_langs_svg(data: dict[str, Any], theme_name: str) -> str:
         seg_w = max(bar_width * (item["pct"] / 100.0), 4.0)
         color = LANG_COLORS.get(item["name"], t["accent_soft"])
         segments.append(
-            f'<rect x="{cursor:.1f}" y="64" width="{seg_w:.1f}" height="8" rx="2" fill="{color}"/>'
+            f'<rect x="{cursor:.1f}" y="66" width="{seg_w:.1f}" height="8" rx="2" fill="{color}"/>'
         )
         cursor += seg_w
 
@@ -192,47 +212,46 @@ def render_langs_svg(data: dict[str, Any], theme_name: str) -> str:
     for idx, item in enumerate(langs[:4]):
         col = idx % 2
         row = idx // 2
-        lx = 24 + col * 210
-        ly = 104 + row * 32
+        lx = 24 + col * 212
+        ly = 108 + row * 32
         color = LANG_COLORS.get(item["name"], t["accent_soft"])
         legend.append(
-            f'<circle cx="{lx + 5}" cy="{ly - 4}" r="4.5" fill="{color}"/>'
-            f'<text x="{lx + 18}" y="{ly}" fill="{t["text"]}" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600">{html.escape(item["name"])}</text>'
-            f'<text x="{lx + 190}" y="{ly}" fill="{t["muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" text-anchor="end">{item["pct"]:.1f}%</text>'
+            f'<circle cx="{lx + 5}" cy="{ly - 4.5}" r="4.5" fill="{color}"/>'
+            f'<text x="{lx + 18}" y="{ly}" fill="{t["text"]}" font-family="Segoe UI, system-ui, sans-serif" font-size="13.5" font-weight="600">{html.escape(item["name"])}</text>'
+            f'<text x="{lx + 194}" y="{ly}" fill="{t["muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" text-anchor="end">{item["pct"]:.1f}%</text>'
         )
 
     body = f"""
-  <rect x="24" y="24" width="28" height="3" rx="1.5" fill="{t['accent']}"/>
-  <text x="24" y="46" fill="{t['title']}" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">Most Used Languages</text>
-  <rect x="24" y="64" width="412" height="8" rx="4" fill="{t['track']}"/>
+  <rect x="24" y="22" width="28" height="3" rx="1.5" fill="{t['accent']}"/>
+  <text x="24" y="45" fill="{t['title']}" font-family="Segoe UI, system-ui, sans-serif" font-size="16.5" font-weight="700">Most Used Languages</text>
+  <rect x="24" y="66" width="412" height="8" rx="4" fill="{t['track']}"/>
   {"".join(segments)}
   {"".join(legend)}
 """
-    return card_shell(460, 185, theme_name, f"langsBg_{theme_name}", body)
+    return card_shell(460, 188, theme_name, f"langsBg_{theme_name}", body)
 
 
 def render_project_svg(repo: dict[str, Any], theme_name: str) -> str:
     """Render a featured repository Bento card."""
     t = THEMES[theme_name]
     name = repo.get("name", "repository")
-    desc = (repo.get("description") or "No description provided.").strip()
-    if len(desc) > 54:
-        desc = desc[:51].rstrip() + "..."
+    raw_desc = (repo.get("description") or "No description provided.").strip()
+    desc = truncate_display(raw_desc, max_width=52)
     lang = repo.get("language") or "Code"
     lang_color = LANG_COLORS.get(lang, t["accent_soft"])
     stars = int(repo.get("stargazers_count", 0))
     forks = int(repo.get("forks_count", 0))
 
     body = f"""
-  <rect x="22" y="22" width="24" height="3" rx="1.5" fill="{t['accent']}"/>
-  <text x="22" y="44" fill="{t['title']}" font-family="Segoe UI, system-ui, sans-serif" font-size="15.5" font-weight="700">{html.escape(name)}</text>
-  <text x="22" y="72" fill="{t['muted']}" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5">{html.escape(desc)}</text>
-  <line x1="22" y1="96" x2="438" y2="96" stroke="{t['border']}" stroke-opacity="{t['divider_opacity']}"/>
-  <circle cx="27" cy="118" r="4.5" fill="{lang_color}"/>
-  <text x="38" y="122" fill="{t['text']}" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600">{html.escape(lang)}</text>
-  <text x="438" y="122" fill="{t['muted']}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="end">★ {stars}   ⑂ {forks}</text>
+  <rect x="24" y="22" width="24" height="3" rx="1.5" fill="{t['accent']}"/>
+  <text x="24" y="45" fill="{t['title']}" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">{html.escape(name)}</text>
+  <text x="24" y="74" fill="{t['muted']}" font-family="Segoe UI, system-ui, sans-serif" font-size="13">{html.escape(desc)}</text>
+  <line x1="24" y1="98" x2="436" y2="98" stroke="{t['border']}" stroke-opacity="{t['divider_opacity']}"/>
+  <circle cx="29" cy="121" r="4.5" fill="{lang_color}"/>
+  <text x="41" y="125" fill="{t['text']}" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">{html.escape(lang)}</text>
+  <text x="436" y="125" fill="{t['muted']}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" text-anchor="end">★ {stars}   ⑂ {forks}</text>
 """
-    return card_shell(460, 142, theme_name, f"projBg_{theme_name}", body)
+    return card_shell(460, 146, theme_name, f"projBg_{theme_name}", body)
 
 
 def main() -> None:

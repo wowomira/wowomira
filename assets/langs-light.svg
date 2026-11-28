@@ -1,18 +1,18 @@
-<svg width="460" height="185" viewBox="0 0 460 185" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+<svg width="460" height="188" viewBox="0 0 460 188" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
   <defs>
-    <linearGradient id="langsBg_light" x1="0" y1="0" x2="460" y2="185" gradientUnits="userSpaceOnUse">
+    <linearGradient id="langsBg_light" x1="0" y1="0" x2="460" y2="188" gradientUnits="userSpaceOnUse">
       <stop stop-color="#FAF7F5"/>
-      <stop offset="0.6" stop-color="#F4ECE8"/>
-      <stop offset="1" stop-color="#EDE0DA"/>
+      <stop offset="0.6" stop-color="#F5EEEC"/>
+      <stop offset="1" stop-color="#EFE4DF"/>
     </linearGradient>
   </defs>
-  <rect width="460" height="185" rx="16" fill="url(#langsBg_light)"/>
-  <rect x="0.75" y="0.75" width="458.5" height="183.5" rx="15.25" stroke="#1C1917" stroke-opacity="0.08" stroke-width="1.5"/>
+  <rect width="460" height="188" rx="16" fill="url(#langsBg_light)"/>
+  <rect x="0.75" y="0.75" width="458.5" height="186.5" rx="15.25" stroke="#1C1917" stroke-opacity="0.09" stroke-width="1.5"/>
   
-  <rect x="24" y="24" width="28" height="3" rx="1.5" fill="#E11D48"/>
-  <text x="24" y="46" fill="#18181B" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">Most Used Languages</text>
-  <rect x="24" y="64" width="412" height="8" rx="4" fill="#E4E4E7"/>
-  <rect x="24.0" y="64" width="356.8" height="8" rx="2" fill="#E11D48"/><rect x="380.8" y="64" width="39.6" height="8" rx="2" fill="#3B82F6"/><rect x="420.3" y="64" width="12.4" height="8" rx="2" fill="#BE123C"/><rect x="432.7" y="64" width="4.0" height="8" rx="2" fill="#F43F5E"/><rect x="436.7" y="64" width="4.0" height="8" rx="2" fill="#FB7185"/>
-  <circle cx="29" cy="100" r="4.5" fill="#E11D48"/><text x="42" y="104" fill="#3F3F46" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600">Python</text><text x="214" y="104" fill="#52525B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" text-anchor="end">86.6%</text><circle cx="239" cy="100" r="4.5" fill="#3B82F6"/><text x="252" y="104" fill="#3F3F46" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600">TypeScript</text><text x="424" y="104" fill="#52525B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" text-anchor="end">9.6%</text><circle cx="29" cy="132" r="4.5" fill="#BE123C"/><text x="42" y="136" fill="#3F3F46" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600">PowerShell</text><text x="214" y="136" fill="#52525B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" text-anchor="end">3.0%</text><circle cx="239" cy="132" r="4.5" fill="#F43F5E"/><text x="252" y="136" fill="#3F3F46" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600">CSS</text><text x="424" y="136" fill="#52525B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" text-anchor="end">0.7%</text>
+  <rect x="24" y="22" width="28" height="3" rx="1.5" fill="#E11D48"/>
+  <text x="24" y="45" fill="#18181B" font-family="Segoe UI, system-ui, sans-serif" font-size="16.5" font-weight="700">Most Used Languages</text>
+  <rect x="24" y="66" width="412" height="8" rx="4" fill="#E4E4E7"/>
+  <rect x="24.0" y="66" width="356.8" height="8" rx="2" fill="#E11D48"/><rect x="380.8" y="66" width="39.6" height="8" rx="2" fill="#3B82F6"/><rect x="420.3" y="66" width="12.4" height="8" rx="2" fill="#0EA5E9"/><rect x="432.7" y="66" width="4.0" height="8" rx="2" fill="#F43F5E"/><rect x="436.7" y="66" width="4.0" height="8" rx="2" fill="#FB7185"/>
+  <circle cx="29" cy="103.5" r="4.5" fill="#E11D48"/><text x="42" y="108" fill="#27272A" font-family="Segoe UI, system-ui, sans-serif" font-size="13.5" font-weight="600">Python</text><text x="218" y="108" fill="#52525B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" text-anchor="end">86.6%</text><circle cx="241" cy="103.5" r="4.5" fill="#3B82F6"/><text x="254" y="108" fill="#27272A" font-family="Segoe UI, system-ui, sans-serif" font-size="13.5" font-weight="600">TypeScript</text><text x="430" y="108" fill="#52525B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" text-anchor="end">9.6%</text><circle cx="29" cy="135.5" r="4.5" fill="#0EA5E9"/><text x="42" y="140" fill="#27272A" font-family="Segoe UI, system-ui, sans-serif" font-size="13.5" font-weight="600">PowerShell</text><text x="218" y="140" fill="#52525B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" text-anchor="end">3.0%</text><circle cx="241" cy="135.5" r="4.5" fill="#F43F5E"/><text x="254" y="140" fill="#27272A" font-family="Segoe UI, system-ui, sans-serif" font-size="13.5" font-weight="600">CSS</text><text x="430" y="140" fill="#52525B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" text-anchor="end">0.7%</text>
 
 </svg>

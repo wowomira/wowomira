@@ -1,8 +1,11 @@
 <div align="center">
 
-<!-- 1. 自适应双色宽幅 Banner（严格跟随 GitHub 页面亮/暗主题） -->
-<img alt="Wowo Mira Banner" src="./assets/banner-light.svg#gh-light-mode-only" width="100%" />
-<img alt="Wowo Mira Banner" src="./assets/banner-dark.svg#gh-dark-mode-only" width="100%" />
+<!-- 1. 自适应双色宽幅 Banner -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
+  <img alt="Wowo Mira Banner" src="./assets/banner-light.svg" width="100%" />
+</picture>
 
 <br/><br/>
 
@@ -34,8 +37,7 @@
 
 <p align="left">
   <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=py,fastapi,docker,git,github,linux,vscode,md&perline=8&theme=light#gh-light-mode-only" alt="Tech Stack" />
-    <img src="https://skillicons.dev/icons?i=py,fastapi,docker,git,github,linux,vscode,md&perline=8&theme=dark#gh-dark-mode-only" alt="Tech Stack" />
+    <img src="https://skillicons.dev/icons?i=py,fastapi,docker,git,github,linux,vscode,md&perline=8" alt="Tech Stack" />
   </a>
 </p>
 
@@ -48,25 +50,31 @@
   </tr>
 </table>
 
-<!-- 4. 双主题本地统计双卡（严格跟随 GitHub 亮/暗主题） -->
+<!-- 4. 双主题本地统计双卡 -->
 <div align="center">
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="./assets/stats-light.svg#gh-light-mode-only" alt="GitHub Overview" width="100%" />
-      <img src="./assets/stats-dark.svg#gh-dark-mode-only" alt="GitHub Overview" width="100%" />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg" />
+        <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg" />
+        <img src="./assets/stats-light.svg" alt="GitHub Overview" width="100%" />
+      </picture>
     </td>
     <td width="50%" align="center">
-      <img src="./assets/langs-light.svg#gh-light-mode-only" alt="Most Used Languages" width="100%" />
-      <img src="./assets/langs-dark.svg#gh-dark-mode-only" alt="Most Used Languages" width="100%" />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/langs-dark.svg" />
+        <source media="(prefers-color-scheme: light)" srcset="./assets/langs-light.svg" />
+        <img src="./assets/langs-light.svg" alt="Most Used Languages" width="100%" />
+      </picture>
     </td>
   </tr>
 </table>
 
 </div>
 
-<!-- 5. 精选项目 Bento 双卡（双主题本地 SVG） -->
+<!-- 5. 精选项目 Bento 双卡 -->
 ### 🚀 Featured Projects
 
 <div align="center">
@@ -75,14 +83,20 @@
   <tr>
     <td width="50%" align="center">
       <a href="https://github.com/wowomira/net-assistant">
-        <img src="./assets/project-net-assistant-light.svg#gh-light-mode-only" alt="net-assistant" width="100%" />
-        <img src="./assets/project-net-assistant-dark.svg#gh-dark-mode-only" alt="net-assistant" width="100%" />
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/project-net-assistant-dark.svg" />
+          <source media="(prefers-color-scheme: light)" srcset="./assets/project-net-assistant-light.svg" />
+          <img src="./assets/project-net-assistant-light.svg" alt="net-assistant" width="100%" />
+        </picture>
       </a>
     </td>
     <td width="50%" align="center">
       <a href="https://github.com/wowomira/wowomira.github.io">
-        <img src="./assets/project-wowomira.github.io-light.svg#gh-light-mode-only" alt="wowomira.github.io" width="100%" />
-        <img src="./assets/project-wowomira.github.io-dark.svg#gh-dark-mode-only" alt="wowomira.github.io" width="100%" />
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/project-wowomira.github.io-dark.svg" />
+          <source media="(prefers-color-scheme: light)" srcset="./assets/project-wowomira.github.io-light.svg" />
+          <img src="./assets/project-wowomira.github.io-light.svg" alt="wowomira.github.io" width="100%" />
+        </picture>
       </a>
     </td>
   </tr>
@@ -92,6 +106,9 @@
 
 <!-- 6. 双主题丝滑贪吃蛇彩蛋 -->
 <div align="center">
-  <img src="https://raw.githubusercontent.com/wowomira/wowomira/output/github-contribution-grid-snake.svg#gh-light-mode-only" alt="Contribution Snake" width="100%" />
-  <img src="https://raw.githubusercontent.com/wowomira/wowomira/output/github-contribution-grid-snake-dark.svg#gh-dark-mode-only" alt="Contribution Snake" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wowomira/wowomira/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wowomira/wowomira/output/github-contribution-grid-snake.svg" />
+    <img src="https://raw.githubusercontent.com/wowomira/wowomira/output/github-contribution-grid-snake.svg" alt="Contribution Snake" width="100%" />
+  </picture>
 </div>
