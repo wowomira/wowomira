@@ -13,13 +13,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Generate Light & Dark Snake SVGs
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=#E11D48&color_dots=#EDE0DA,#FDA4AF,#FB7185,#E11D48,#9F1239
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#F43F5E&color_dots=#1F2328,#4C1D24,#881337,#E11D48,#FB7185
+            dist/github-contribution-grid-snake.svg?color_snake=#E11D48&color_dots=#F3EFEA,#FDA4AF,#FB7185,#E11D48,#9F1239
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#F43F5E&color_dots=#1B1D24,#4C1D24,#881337,#E11D48,#FB7185
+
+      - name: Polish Snake SVG animations
+        run: |
+          python scripts/polish_snake.py \
+            dist/github-contribution-grid-snake.svg \
+            dist/github-contribution-grid-snake-dark.svg
 
       - name: Push SVGs to output branch
         uses: crazy-max/ghaction-github-pages@v4
