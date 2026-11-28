@@ -1,0 +1,51 @@
+<svg width="1280" height="300" viewBox="0 0 1280 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Wowo Mira</title>
+  <desc id="desc">Minimalist Bento light banner for Wowo Mira.</desc>
+  <defs>
+    <linearGradient id="paperLight" x1="0" y1="0" x2="1280" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FAF7F5"/>
+      <stop offset="0.6" stop-color="#F4ECE8"/>
+      <stop offset="1" stop-color="#EDE0DA"/>
+    </linearGradient>
+    <linearGradient id="crimsonLight" x1="760" y1="20" x2="1120" y2="290" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E11D48"/>
+      <stop offset="0.55" stop-color="#BE123C"/>
+      <stop offset="1" stop-color="#881337"/>
+    </linearGradient>
+    <linearGradient id="glowLight" x1="720" y1="20" x2="1060" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDA4AF" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#FECDD3" stop-opacity="0.05"/>
+    </linearGradient>
+    <filter id="softLight">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="300" rx="22" fill="url(#paperLight)"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="298.5" rx="21.25" stroke="#1C1917" stroke-opacity="0.08" stroke-width="1.5"/>
+
+  <circle cx="1015" cy="135" r="136" fill="url(#glowLight)" filter="url(#softLight)"/>
+  <path d="M724 256C780 124 890 58 1128 38" stroke="#1C1917" stroke-opacity="0.1" stroke-width="1.5"/>
+  <path d="M690 282C790 124 959 86 1190 104" stroke="#1C1917" stroke-opacity="0.08" stroke-width="1.5"/>
+
+  <g fill="none" stroke="url(#crimsonLight)">
+    <circle cx="1012" cy="148" r="108" stroke-width="1.8"/>
+    <circle cx="1012" cy="148" r="76" stroke-width="1.2" stroke-opacity="0.6"/>
+    <path d="M876 72C948 92 1016 134 1074 196C1095 220 1114 245 1128 272" stroke-width="1.8"/>
+  </g>
+  <circle cx="1012" cy="148" r="34" fill="#E11D48" fill-opacity="0.1"/>
+  <circle cx="1012" cy="148" r="7" fill="#E11D48"/>
+  <circle cx="876" cy="72" r="4.5" fill="#1C1917" fill-opacity="0.45"/>
+  <circle cx="1128" cy="272" r="4" fill="#1C1917" fill-opacity="0.35"/>
+  <circle cx="1170" cy="52" r="3" fill="#E11D48" fill-opacity="0.6"/>
+
+  <g transform="translate(72 56)">
+    <rect width="48" height="3.5" rx="1.75" fill="#E11D48"/>
+    <text x="0" y="62" fill="#18181B" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="52" font-weight="700" letter-spacing="-1.2">WOWO MIRA</text>
+    <text x="2" y="100" fill="#52525B" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" letter-spacing="2.6">PYTHON DEVELOPER  •  SPEAKING  •  BUILDING</text>
+    <line x1="2" y1="132" x2="510" y2="132" stroke="#18181B" stroke-opacity="0.12"/>
+    <text x="2" y="162" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">@wowomira  ·  wowomira.github.io</text>
+  </g>
+
+  <text x="1208" y="274" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="end" letter-spacing="1.6">TRACE / BUILD</text>
+</svg>
