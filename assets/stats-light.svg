@@ -1,0 +1,17 @@
+<svg width="460" height="185" viewBox="0 0 460 185" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+  <defs>
+    <linearGradient id="statsBg_light" x1="0" y1="0" x2="460" y2="185" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FAF7F5"/>
+      <stop offset="0.6" stop-color="#F4ECE8"/>
+      <stop offset="1" stop-color="#EDE0DA"/>
+    </linearGradient>
+  </defs>
+  <rect width="460" height="185" rx="16" fill="url(#statsBg_light)"/>
+  <rect x="0.75" y="0.75" width="458.5" height="183.5" rx="15.25" stroke="#1C1917" stroke-opacity="0.08" stroke-width="1.5"/>
+  
+  <rect x="24" y="24" width="28" height="3" rx="1.5" fill="#E11D48"/>
+  <text x="24" y="46" fill="#18181B" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">GitHub Overview</text>
+  <text x="432" y="45" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" text-anchor="end">@wowomira</text>
+  <circle cx="28" cy="70" r="3" fill="#E11D48"/><text x="42" y="74" fill="#3F3F46" font-family="Segoe UI, system-ui, sans-serif" font-size="13.5" font-weight="500">Total Stars Earned</text><text x="432" y="74" fill="#18181B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="end">0</text><circle cx="28" cy="98" r="3" fill="#E11D48"/><text x="42" y="102" fill="#3F3F46" font-family="Segoe UI, system-ui, sans-serif" font-size="13.5" font-weight="500">Public Repositories</text><text x="432" y="102" fill="#18181B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="end">3</text><circle cx="28" cy="126" r="3" fill="#E11D48"/><text x="42" y="130" fill="#3F3F46" font-family="Segoe UI, system-ui, sans-serif" font-size="13.5" font-weight="500">Total Forks</text><text x="432" y="130" fill="#18181B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="end">0</text><circle cx="28" cy="154" r="3" fill="#E11D48"/><text x="42" y="158" fill="#3F3F46" font-family="Segoe UI, system-ui, sans-serif" font-size="13.5" font-weight="500">Followers</text><text x="432" y="158" fill="#18181B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="end">0</text>
+
+</svg>
