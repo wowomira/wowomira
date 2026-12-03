@@ -7,9 +7,7 @@
   <img alt="等我半盏茶 Banner" src="./assets/banner-light.svg" width="100%" />
 </picture>
 
-<p align="right">
-  <img src="./assets/pet/nap.gif" width="150" alt="三花猫茶席看板宠" />
-</p>
+<br/><br/>
 
 <!-- 2. 极简联系与定位徽章 -->
 <p>
