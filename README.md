@@ -4,10 +4,12 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
-  <img alt="Wowo Mira Banner" src="./assets/banner-light.svg" width="100%" />
+  <img alt="等我半盏茶 Banner" src="./assets/banner-light.svg" width="100%" />
 </picture>
 
-<br/><br/>
+<p align="right">
+  <img src="./assets/pet/nap.gif" width="150" alt="三花猫茶席看板宠" />
+</p>
 
 <!-- 2. 极简联系与定位徽章 -->
 <p>
