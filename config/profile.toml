@@ -1,0 +1,218 @@
+# ==========================================================================
+# 等我半盏茶 · GitHub Profile 统一配置（唯一数据源）
+# 修改本文件后推送 main 分支，GitHub Actions 将自动重绘全套双主题 SVG
+# 配色严格同步自 projects/美学思考/02_配色方案定稿.md & components/tokens.css
+# ==========================================================================
+
+[meta]
+username = "wowomira"
+display_name = "等我半盏茶"
+handle = "Wowo Mira"
+timezone_offset_hours = 8
+banner_alt = "等我半盏茶 Hero Banner"
+
+[links]
+site_label = "SITE"
+site_value = "wowomira.github.io"
+site_url = "https://wowomira.github.io"
+
+email_label = "MAIL"
+email_value = "daiyijieroz@outlook.com"
+email_url = "mailto:daiyijieroz@outlook.com"
+
+focus_label = "FOCUS"
+focus_value = "Python · NetOps · AI"
+
+status_label = "TEAHOUSE"
+# 每日按 UTC+8 日期自动轮换，让主页常看常新
+daily_statuses = [
+  "温杯候茶 · Building",
+  "巡检脚本 · Online",
+  "三花监工 · Coding",
+  "折腾器物 · Crafting",
+  "听风写字 · Writing",
+]
+
+[about]
+code = "NO.01 // TEAHOUSE PROFILE"
+title = "等我半盏茶 · Wowo Mira"
+subtitle = "偏爱极简实用与东方机能美学的独立折腾者，把日常繁琐的流程做成顺手的小工具。"
+quote_zh = "「偷得浮生半盏茶，手边工具皆自造。」"
+quote_en = "Simple is better than complex. Spoken is better than silent."
+
+[[about.focus_items]]
+index = "01"
+title = "Python & AI 工程"
+desc = "做桌面小工具、自动化脚本与个人知识流，追求顺手且长期自运转。"
+
+[[about.focus_items]]
+index = "02"
+title = "网络与安全实操"
+desc = "打磨内网测绘、排障巡检与安全运维基本功，从真实排错里攒经验。"
+
+[[about.focus_items]]
+index = "03"
+title = "东方美学 & 英语口语"
+desc = "折腾素绢青冥 UI 与像素看板宠，同时保持每日口语输出练表达。"
+
+[standee]
+code = "ARCHIVE // OC-01"
+vertical_caption = "等我半盏茶"
+footer_tag = "MIRA · STANDING"
+image_path = "assets/embed/oc-standee-embed.png"
+
+[toolbox]
+code = "NO.02 // DESK ARTIFACTS"
+title = "案头器物"
+subtitle = "常用语言、运维底座与日常趁手工具"
+
+[[toolbox.groups]]
+index = "01"
+name = "ENGINEERING & AI"
+accent_role = "accent"
+items = ["Python", "FastAPI", "PySide6", "LLM / MCP", "SVG Craft", "GitHub Actions"]
+
+[[toolbox.groups]]
+index = "02"
+name = "NETWORK & OPS"
+accent_role = "seal"
+items = ["Linux", "TCP/IP", "Wireshark", "Net Routing", "PowerShell", "Docker"]
+
+[[toolbox.groups]]
+index = "03"
+name = "WORKFLOW & CRAFT"
+accent_role = "accent"
+items = ["Git", "VS Code", "SQLite", "Markdown", "HTML / CSS", "Design Tokens"]
+
+[projects]
+code = "NO.03 // ARCHIVE CABINET"
+
+[[projects.public_repos]]
+index = "01"
+repo = "net-assistant"
+badge = "PUBLIC"
+fallback_desc = "网维助手 0.10.0：完整协作源码、接口契约、测试与 Windows 离线资源包。"
+custom_desc = "网维助手 0.10.0：完整协作源码、接口契约与 Windows 离线资源包。"
+
+[[projects.public_repos]]
+index = "02"
+repo = "wowomira.github.io"
+badge = "PUBLIC"
+fallback_desc = "Fragments, notes, and unfinished things."
+custom_desc = "个人数字客厅与片段笔记站 · Fragments, notes, and unfinished things."
+
+[[projects.lab_cards]]
+index = "03"
+slug = "lan-scanner"
+name = "lan-scanner"
+badge = "PRIVATE LAB"
+desc = "免安装绿色便携的内网资产测绘工具：扫描、识别、截图与报告导出一体化。"
+lang = "Python"
+meta_right = "NetOps · Portable"
+
+[[projects.lab_cards]]
+index = "04"
+slug = "ai-workspace-kb"
+name = "ai-workspace-kb"
+badge = "LOCAL LAB"
+desc = "三层 LLM-Wiki 个人知识库、可视化图谱看板与定时自运转自动化工作台。"
+lang = "Python"
+meta_right = "AI Workflow · KB"
+
+[dividers]
+items = [
+  { id = "01", zh = "卷一 · 茶室名帖", en = "ABOUT & TEAHOUSE" },
+  { id = "02", zh = "卷二 · 案头器物", en = "TOOLBOX & STACK" },
+  { id = "03", zh = "卷三 · 藏书阁", en = "FEATURED WORKS" },
+  { id = "04", zh = "卷四 · 笔耕录", en = "CHRONICLE & ACTIVITY" },
+]
+
+[footer]
+code = "BANZHANCHA SYSTEM // AUTO-BUILT"
+line_zh = "茶凉了再续半盏，欢迎顺手留个 Star 或发邮件聊聊。"
+line_en = "A name, a trace, and whatever remains unfinished."
+chibi_path = "assets/embed/oc-chibi-embed.png"
+
+# ==========================================================================
+# 双模式语义色板（严格对齐 projects/美学思考/02_配色方案定稿.md）
+# ==========================================================================
+
+[themes.light]
+name = "素绢朱砂"
+bg = "#F5F2EA"
+surface = "#FCFBF7"
+surface_end = "#F6F2E8"
+surface_2 = "#EAE5D8"
+text = "#1C1E1D"
+muted = "#666864"
+subtle = "#858780"
+accent = "#1E6B5C"
+accent_soft = "#E4EFEA"
+accent_line = "rgba(30,107,92,0.30)"
+seal = "#D13B2B"
+seal_fg = "#FCFBF7"
+seal_soft = "#F7E6E3"
+border = "rgba(28,30,29,0.14)"
+border_strong = "rgba(28,30,29,0.26)"
+frame = "rgba(142,49,40,0.58)"
+frame_soft = "rgba(142,49,40,0.30)"
+grid = "rgba(30,107,92,0.055)"
+track = "#E4DFD2"
+glow_1 = "rgba(30,107,92,0.10)"
+glow_2 = "rgba(209,59,43,0.09)"
+seal_image = "assets/seal/han_seal_light_sm.png"
+
+[themes.light.lang_colors]
+Python = "#1E6B5C"
+HTML = "#D13B2B"
+CSS = "#2E7D6F"
+JavaScript = "#C48A2C"
+TypeScript = "#2D6A9F"
+PowerShell = "#3B7A8C"
+Shell = "#4A7C59"
+Dockerfile = "#568291"
+Go = "#2B7A8B"
+Rust = "#B85437"
+C = "#666864"
+"C++" = "#7D5A78"
+Astro = "#A84A32"
+
+[themes.dark]
+name = "夜幕青冥"
+bg = "#0D1017"
+surface = "#141923"
+surface_end = "#10151F"
+surface_2 = "#1C2331"
+text = "#E6EAF2"
+muted = "#838DA3"
+subtle = "#646F85"
+accent = "#5CA4D6"
+accent_soft = "#18283B"
+accent_line = "rgba(92,164,214,0.34)"
+seal = "#DDB16B"
+seal_fg = "#0D1017"
+seal_soft = "#2A241B"
+border = "rgba(230,234,242,0.12)"
+border_strong = "rgba(230,234,242,0.24)"
+frame = "rgba(221,177,107,0.54)"
+frame_soft = "rgba(221,177,107,0.28)"
+grid = "rgba(92,164,214,0.055)"
+track = "#1E2636"
+glow_1 = "rgba(92,164,214,0.15)"
+glow_2 = "rgba(221,177,107,0.11)"
+seal_image = "assets/seal/han_seal_dark_sm.png"
+
+[themes.dark.lang_colors]
+Python = "#5CA4D6"
+HTML = "#DDB16B"
+CSS = "#6CC3B5"
+JavaScript = "#E3B86B"
+TypeScript = "#6FA8DC"
+PowerShell = "#76B7C7"
+Shell = "#73B88C"
+Dockerfile = "#5B9BD5"
+Go = "#63B3ED"
+Rust = "#D98A6C"
+C = "#8D99AE"
+"C++" = "#A98CC4"
+Astro = "#D68A5E"

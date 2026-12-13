@@ -2,3 +2,5 @@
 PUBLISH-CHECKLIST.md
 profile-copy.md
 github-profile-*.png
+__pycache__/
+*.pyc

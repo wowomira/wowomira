@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Profile 双主题高保真沙箱预览 · 等我半盏茶</title>
+  <style>
+    :root[data-theme="light"] {
+      --gh-canvas: #ffffff;
+      --gh-border: #d0d7de;
+      --gh-fg: #1f2328;
+      --gh-muted: #656d76;
+      --gh-bar: #f6f8fa;
+      --gh-accent: #1E6B5C;
+    }
+    :root[data-theme="dark"] {
+      --gh-canvas: #0d1117;
+      --gh-border: #30363d;
+      --gh-fg: #e6edf3;
+      --gh-muted: #848d97;
+      --gh-bar: #161b22;
+      --gh-accent: #5CA4D6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 16px 48px;
+      background: var(--gh-canvas);
+      color: var(--gh-fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      max-width: 928px;
+      margin: 0 auto 20px;
+      padding: 10px 16px;
+      background: var(--gh-bar);
+      border: 1px solid var(--gh-border);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .toolbar-btn {
+      padding: 6px 14px;
+      border: 1px solid var(--gh-border);
+      border-radius: 6px;
+      background: var(--gh-canvas);
+      color: var(--gh-fg);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .toolbar-btn.active {
+      border-color: var(--gh-accent);
+      color: var(--gh-accent);
+    }
+    .gh-readme-box {
+      max-width: 896px;
+      margin: 0 auto;
+      padding: 24px 32px;
+      background: var(--gh-canvas);
+      border: 1px solid var(--gh-border);
+      border-radius: 6px;
+    }
+    .center { text-align: center; }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 14px 0 10px;
+    }
+    .badges img { height: 28px; display: block; }
+    .divider { width: 100%; display: block; margin: 14px 0 10px; }
+    /* Mimic GitHub Markdown table spacing */
+    table.gh-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 10px;
+      table-layout: fixed;
+    }
+    table.gh-table td {
+      border: 1px solid var(--gh-border);
+      padding: 6px 10px;
+      vertical-align: middle;
+      text-align: center;
+    }
+    table.gh-table td img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .full-img { width: 100%; display: block; margin: 0 0 10px; }
+    details {
+      margin-top: 16px;
+      border: 1px solid var(--gh-border);
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+    summary { cursor: pointer; font-size: 14px; text-align: center; }
+    .pet-grid {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+    .pet-grid td {
+      border: 1px solid var(--gh-border);
+      padding: 10px 6px;
+      text-align: center;
+      width: 20%;
+      font-size: 12px;
+      color: var(--gh-muted);
+    }
+    .pet-grid img { width: 96px; height: auto; display: block; margin: 0 auto 6px; }
+    .snake-mock {
+      margin: 8px 0 12px;
+      padding: 12px;
+      border-radius: 4px;
+      border: 1px dashed var(--gh-border);
+      font-size: 12px;
+      color: var(--gh-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>wowomira / README.md</strong> · GitHub 容器高保真预览（896px）</div>
+    <div style="display:flex;gap:8px;">
+      <button id="btn-light" class="toolbar-btn active" onclick="setTheme('light')">☀ 素绢朱砂 (Light)</button>
+      <button id="btn-dark" class="toolbar-btn" onclick="setTheme('dark')">☾ 夜幕青冥 (Dark)</button>
+    </div>
+  </div>
+
+  <main class="gh-readme-box">
+    <div class="center">
+      <img class="full-img" data-light="../assets/banner-light.svg" data-dark="../assets/banner-dark.svg" alt="Hero Banner" />
+
+      <div class="badges">
+        <a href="https://wowomira.github.io"><img data-light="../assets/generated/badge-site-light.svg" data-dark="../assets/generated/badge-site-dark.svg" alt="Site" /></a>
+        <a href="mailto:daiyijieroz@outlook.com"><img data-light="../assets/generated/badge-email-light.svg" data-dark="../assets/generated/badge-email-dark.svg" alt="Email" /></a>
+        <img data-light="../assets/generated/badge-focus-light.svg" data-dark="../assets/generated/badge-focus-dark.svg" alt="Focus" />
+        <img data-light="../assets/generated/badge-status-light.svg" data-dark="../assets/generated/badge-status-dark.svg" alt="Status" />
+      </div>
+
+      <img class="divider" data-light="../assets/generated/divider-01-light.svg" data-dark="../assets/generated/divider-01-dark.svg" alt="卷一" />
+
+      <table class="gh-table">
+        <tr>
+          <td style="width:63.5%"><img data-light="../assets/generated/about-light.svg" data-dark="../assets/generated/about-dark.svg" alt="About" /></td>
+          <td style="width:36.5%"><img data-light="../assets/generated/standee-light.svg" data-dark="../assets/generated/standee-dark.svg" alt="Standee" /></td>
+        </tr>
+      </table>
+
+      <img class="divider" data-light="../assets/generated/divider-02-light.svg" data-dark="../assets/generated/divider-02-dark.svg" alt="卷二" />
+      <img class="full-img" data-light="../assets/generated/toolbox-light.svg" data-dark="../assets/generated/toolbox-dark.svg" alt="Toolbox" />
+
+      <img class="divider" data-light="../assets/generated/divider-03-light.svg" data-dark="../assets/generated/divider-03-dark.svg" alt="卷三" />
+      <table class="gh-table">
+        <tr>
+          <td><img data-light="../assets/generated/project-net-assistant-light.svg" data-dark="../assets/generated/project-net-assistant-dark.svg" alt="net-assistant" /></td>
+          <td><img data-light="../assets/generated/project-wowomira.github.io-light.svg" data-dark="../assets/generated/project-wowomira.github.io-dark.svg" alt="wowomira.github.io" /></td>
+        </tr>
+        <tr>
+          <td><img data-light="../assets/generated/project-lan-scanner-light.svg" data-dark="../assets/generated/project-lan-scanner-dark.svg" alt="lan-scanner" /></td>
+          <td><img data-light="../assets/generated/project-ai-workspace-kb-light.svg" data-dark="../assets/generated/project-ai-workspace-kb-dark.svg" alt="ai-workspace-kb" /></td>
+        </tr>
+      </table>
+
+      <img class="divider" data-light="../assets/generated/divider-04-light.svg" data-dark="../assets/generated/divider-04-dark.svg" alt="卷四" />
+      <table class="gh-table">
+        <tr>
+          <td><img data-light="../assets/generated/stats-light.svg" data-dark="../assets/generated/stats-dark.svg" alt="Stats" /></td>
+          <td><img data-light="../assets/generated/langs-light.svg" data-dark="../assets/generated/langs-dark.svg" alt="Languages" /></td>
+        </tr>
+      </table>
+
+      <div class="snake-mock">
+        Contribution Snake（Push 后由 snake.yml 自动生成：Light 朱砂蛇×松柏青阵 / Dark 鎏金蛇×青冥天青阵）
+      </div>
+
+      <img class="full-img" data-light="../assets/generated/footer-light.svg" data-dark="../assets/generated/footer-dark.svg" alt="Footer" />
+    </div>
+
+    <details open>
+      <summary>🍵 <b>茶室猫窝 · 三花看板宠日常图鉴</b>（点开摸猫）</summary>
+      <table class="pet-grid">
+        <tr>
+          <td><img src="../assets/pet/wave.gif" alt="wave" /><b>迎客</b> · 刚泡好茶</td>
+          <td><img src="../assets/pet/sit.gif" alt="sit" /><b>监工</b> · 盯着写代码</td>
+          <td><img src="../assets/pet/play.gif" alt="play" /><b>摸鱼</b> · 课间撒个欢</td>
+          <td><img src="../assets/pet/sniff.gif" alt="sniff" /><b>排障</b> · 嗅出异常包</td>
+          <td><img src="../assets/pet/nap.gif" alt="nap" /><b>蓄力</b> · 离线充电中</td>
+        </tr>
+      </table>
+    </details>
+  </main>
+
+  <script>
+    function setTheme(mode) {
+      document.documentElement.setAttribute('data-theme', mode);
+      document.getElementById('btn-light').classList.toggle('active', mode === 'light');
+      document.getElementById('btn-dark').classList.toggle('active', mode === 'dark');
+      document.querySelectorAll('img[data-light]').forEach(img => {
+        img.src = img.getAttribute(mode === 'dark' ? 'data-dark' : 'data-light');
+      });
+    }
+    const initMode = new URLSearchParams(location.search).get('theme') === 'dark' ? 'dark' : 'light';
+    setTheme(initMode);
+  </script>
+</body>
+</html>

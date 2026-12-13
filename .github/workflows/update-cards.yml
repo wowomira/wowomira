@@ -8,7 +8,10 @@ on:
     branches:
       - main
     paths:
-      - "scripts/generate_cards.py"
+      - "config/profile.toml"
+      - "scripts/**"
+      - "assets/seal/**"
+      - "assets/embed/**"
 
 permissions:
   contents: write
@@ -25,21 +28,24 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate dark & light SVG cards
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Generate BanZhanCha dual-theme SVG suite
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python scripts/generate_cards.py \
+            --config config/profile.toml \
             --user "${{ github.repository_owner }}" \
-            --repos "net-assistant,wowomira.github.io" \
-            --out "assets"
+            --out "assets/generated"
 
       - name: Commit updated SVG assets
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/*.svg
+          git add assets/generated/*.svg
           if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh dual-theme profile SVG cards"
+            git commit -m "chore: refresh BanZhanCha dual-theme profile SVGs"
             git push
           fi

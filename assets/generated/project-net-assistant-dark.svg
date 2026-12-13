@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="160" viewBox="0 0 432 160" role="img" aria-label="Project net-assistant">
+  <defs>
+    <linearGradient id="bg_proj_net-assistant_dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141923"/>
+      <stop offset="100%" stop-color="#10151F"/>
+    </linearGradient>
+    <linearGradient id="topBar_proj_net-assistant_dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5CA4D6" stop-opacity="0.92"/>
+      <stop offset="32%" stop-color="#DDB16B" stop-opacity="0.80"/>
+      <stop offset="78%" stop-color="#DDB16B" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid_proj_net-assistant_dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(92,164,214,0.055)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="0.5" y="0.5" width="431" height="159" rx="4" fill="url(#bg_proj_net-assistant_dark)" stroke="rgba(230,234,242,0.12)"/>
+  <rect x="1" y="1" width="430" height="158" rx="3.5" fill="url(#grid_proj_net-assistant_dark)"/>
+  <rect x="1" y="1" width="430" height="2.4" rx="1.2" fill="url(#topBar_proj_net-assistant_dark)"/>
+  <g fill="none" stroke="rgba(221,177,107,0.28)" stroke-width="1.15" stroke-linecap="square"><path d="M 8,17.0 L 8,8 L 17.0,8"/><path d="M 415.0,8 L 424,8 L 424,17.0"/><path d="M 8,143.0 L 8,152 L 17.0,152"/><path d="M 415.0,152 L 424,152 L 424,143.0"/></g>
+
+  <!-- Top Row: Index + Repo Name + Status Plaque -->
+  <rect x="22" y="21" width="24" height="19" rx="2.5" fill="#18283B" stroke="#5CA4D6" stroke-opacity="0.4"/>
+  <text x="34" y="34" text-anchor="middle" fill="#5CA4D6" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="700">01</text>
+  <text x="54" y="35.5" fill="#E6EAF2" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="15.2" font-weight="700">net-assistant</text>
+
+  <rect x="348" y="20" width="62" height="20" rx="2.5" fill="#18283B" stroke="#5CA4D6" stroke-opacity="0.42"/>
+  <text x="379.0" y="33.5" text-anchor="middle" fill="#5CA4D6" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700" letter-spacing="0.7">PUBLIC</text>
+
+  <!-- Description (2-line CJK safe wrap) -->
+  <text x="22" y="73" fill="#838DA3" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="12.6">网维助手 0.10.0：完整协作源码、接口契约与 Windows</text><text x="22" y="93" fill="#838DA3" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="12.6">离线资源包。</text>
+
+  <!-- Bottom Meta Footer -->
+  <line x1="22" y1="116" x2="410" y2="116" stroke="rgba(230,234,242,0.12)" stroke-width="1"/>
+  <circle cx="28" cy="136" r="4.5" fill="#5CA4D6"/>
+  <text x="40" y="140" fill="#E6EAF2" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600">Python</text>
+  <text x="410" y="140" text-anchor="end" fill="#838DA3" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.5">★ 0   ⑂ 0   ↗</text>
+
+</svg>

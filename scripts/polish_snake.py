@@ -18,7 +18,7 @@ def polish_svg(svg_text: str) -> str:
         "animation:none 16000ms linear infinite;width:12px;height:12px",
         "animation:none 16000ms linear infinite;width:12px;height:12px;transition:fill 0.35s ease",
     )
-    svg_text = svg_text.replace('rx="2" ry="2"', 'rx="3.5" ry="3.5"')
+    svg_text = svg_text.replace('rx="2" ry="2"', 'rx="2.5" ry="2.5"')
 
     # 3. Make snake segments circular/pill-shaped with trailing opacity gradient
     svg_text = svg_text.replace(

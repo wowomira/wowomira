@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="196" viewBox="0 0 432 196" role="img" aria-label="GitHub Overview">
+  <defs>
+    <linearGradient id="bg_stats_dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141923"/>
+      <stop offset="100%" stop-color="#10151F"/>
+    </linearGradient>
+    <linearGradient id="topBar_stats_dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5CA4D6" stop-opacity="0.92"/>
+      <stop offset="32%" stop-color="#DDB16B" stop-opacity="0.80"/>
+      <stop offset="78%" stop-color="#DDB16B" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid_stats_dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(92,164,214,0.055)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="0.5" y="0.5" width="431" height="195" rx="4" fill="url(#bg_stats_dark)" stroke="rgba(230,234,242,0.12)"/>
+  <rect x="1" y="1" width="430" height="194" rx="3.5" fill="url(#grid_stats_dark)"/>
+  <rect x="1" y="1" width="430" height="2.4" rx="1.2" fill="url(#topBar_stats_dark)"/>
+  <g fill="none" stroke="rgba(221,177,107,0.28)" stroke-width="1.15" stroke-linecap="square"><path d="M 8,17.0 L 8,8 L 17.0,8"/><path d="M 415.0,8 L 424,8 L 424,17.0"/><path d="M 8,179.0 L 8,188 L 17.0,188"/><path d="M 415.0,188 L 424,188 L 424,179.0"/></g>
+
+  <rect x="22" y="21" width="22" height="3" rx="1.5" fill="#5CA4D6"/>
+  <text x="22" y="44" fill="#E6EAF2" font-family="'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', Georgia, serif" font-size="16" font-weight="700">GitHub 概览</text>
+  <text x="122" y="43.5" fill="#838DA3" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.2">@wowomira</text>
+  <text x="410" y="43" text-anchor="end" fill="#646F85" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10" letter-spacing="0.6">SYNC 2026-12-13</text>
+  <rect x="22" y="62" width="188" height="50" rx="3" fill="#1C2331" stroke="rgba(230,234,242,0.12)"/><rect x="22" y="70" width="3" height="34" rx="1.5" fill="#5CA4D6"/><text x="36" y="83" fill="#838DA3" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10.2" letter-spacing="0.4">Public Repos</text><text x="36" y="103" fill="#E6EAF2" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="17" font-weight="700">3</text><rect x="220" y="62" width="188" height="50" rx="3" fill="#1C2331" stroke="rgba(230,234,242,0.12)"/><rect x="220" y="70" width="3" height="34" rx="1.5" fill="#DDB16B"/><text x="234" y="83" fill="#838DA3" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10.2" letter-spacing="0.4">Total Stars</text><text x="234" y="103" fill="#E6EAF2" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="17" font-weight="700">0</text><rect x="22" y="122" width="188" height="50" rx="3" fill="#1C2331" stroke="rgba(230,234,242,0.12)"/><rect x="22" y="130" width="3" height="34" rx="1.5" fill="#5CA4D6"/><text x="36" y="143" fill="#838DA3" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10.2" letter-spacing="0.4">Total Forks</text><text x="36" y="163" fill="#E6EAF2" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="17" font-weight="700">0</text><rect x="220" y="122" width="188" height="50" rx="3" fill="#1C2331" stroke="rgba(230,234,242,0.12)"/><rect x="220" y="130" width="3" height="34" rx="1.5" fill="#DDB16B"/><text x="234" y="143" fill="#838DA3" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10.2" letter-spacing="0.4">Followers</text><text x="234" y="163" fill="#E6EAF2" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="17" font-weight="700">0</text>
+
+</svg>

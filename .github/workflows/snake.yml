@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "0 1 * * *"
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/snake.yml"
+      - "scripts/polish_snake.py"
 
 permissions:
   contents: write
@@ -16,13 +22,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate Light & Dark Snake SVGs
+      - name: Generate BanZhanCha Light & Dark Snake SVGs
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=#E11D48&color_dots=#8b949e1f,#FDA4AF,#FB7185,#E11D48,#9F1239
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#F43F5E&color_dots=#8b949e26,#4C1D24,#881337,#E11D48,#FB7185
+            dist/github-contribution-grid-snake.svg?color_snake=#D13B2B&color_dots=#EAE5D8,#B8D5CE,#6CA89A,#1E6B5C,#12473D
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#DDB16B&color_dots=#1C2331,#1D354D,#2B567A,#417CA8,#5CA4D6
 
       - name: Polish Snake SVG animations
         run: |
