@@ -89,26 +89,24 @@ code = "NO.03 // ARCHIVE CABINET"
 
 [[projects.public_repos]]
 index = "01"
+repo = "pc-check"
+badge = "PUBLIC"
+fallback_desc = "Windows 11 零依赖 PowerShell 只读安全体检、黄金基线漂移、快照对比与 AI 防幻觉护栏。"
+custom_desc = "Windows 11 零依赖只读安全体检、黄金基线漂移、跨时间快照对比与 AI 防幻觉护栏。"
+
+[[projects.public_repos]]
+index = "02"
 repo = "net-assistant"
 badge = "PUBLIC"
 fallback_desc = "网维助手 0.10.0：完整协作源码、接口契约、测试与 Windows 离线资源包。"
 custom_desc = "网维助手 0.10.0：完整协作源码、接口契约与 Windows 离线资源包。"
 
 [[projects.public_repos]]
-index = "02"
+index = "03"
 repo = "wowomira.github.io"
 badge = "PUBLIC"
 fallback_desc = "Fragments, notes, and unfinished things."
 custom_desc = "个人数字客厅与片段笔记站 · Fragments, notes, and unfinished things."
-
-[[projects.lab_cards]]
-index = "03"
-slug = "lan-scanner"
-name = "lan-scanner"
-badge = "PRIVATE LAB"
-desc = "免安装绿色便携的内网资产测绘工具：扫描、识别、截图与报告导出一体化。"
-lang = "Python"
-meta_right = "NetOps · Portable"
 
 [[projects.lab_cards]]
 index = "04"

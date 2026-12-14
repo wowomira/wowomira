@@ -76,7 +76,7 @@
   <img alt="Toolbox & Tech Stack" src="./assets/generated/toolbox-light.svg" width="100%" />
 </picture>
 
-<!-- 3. 卷三 · 藏书阁（2+2 满格 Bento：上排实时公开仓，下排工程档案卡） -->
+<!-- 3. 卷三 · 藏书阁（2×2 满格 Bento：3 公开仓置顶 + 1 工程档案卡） -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/divider-03-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/generated/divider-03-light.svg" />
@@ -86,6 +86,15 @@
 <table>
   <tr>
     <td width="50%" align="center">
+      <a href="https://github.com/wowomira/pc-check">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-pc-check-dark.svg" />
+          <source media="(prefers-color-scheme: light)" srcset="./assets/generated/project-pc-check-light.svg" />
+          <img alt="pc-check" src="./assets/generated/project-pc-check-light.svg" width="100%" />
+        </picture>
+      </a>
+    </td>
+    <td width="50%" align="center">
       <a href="https://github.com/wowomira/net-assistant">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-net-assistant-dark.svg" />
@@ -94,6 +103,8 @@
         </picture>
       </a>
     </td>
+  </tr>
+  <tr>
     <td width="50%" align="center">
       <a href="https://github.com/wowomira/wowomira.github.io">
         <picture>
@@ -102,15 +113,6 @@
           <img alt="wowomira.github.io" src="./assets/generated/project-wowomira.github.io-light.svg" width="100%" />
         </picture>
       </a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-lan-scanner-dark.svg" />
-        <source media="(prefers-color-scheme: light)" srcset="./assets/generated/project-lan-scanner-light.svg" />
-        <img alt="lan-scanner (Private Lab)" src="./assets/generated/project-lan-scanner-light.svg" width="100%" />
-      </picture>
     </td>
     <td width="50%" align="center">
       <picture>
