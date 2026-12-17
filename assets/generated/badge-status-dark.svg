@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="205" height="28" viewBox="0 0 205 28" role="img" aria-label="TEAHOUSE: 巡检脚本 · Online">
+<svg xmlns="http://www.w3.org/2000/svg" width="208" height="28" viewBox="0 0 208 28" role="img" aria-label="TEAHOUSE: 三花监工 · Coding">
   <style>
     @keyframes teaPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
     .tea-dot { animation: teaPulse 2.6s ease-in-out infinite; }
   </style>
-  <rect x="0.5" y="0.5" width="204" height="27" rx="3.5" fill="#141923" stroke="rgba(230,234,242,0.24)"/>
+  <rect x="0.5" y="0.5" width="207" height="27" rx="3.5" fill="#141923" stroke="rgba(230,234,242,0.24)"/>
   <path d="M 3.5,0.5 L 70,0.5 L 70,27.5 L 3.5,27.5 Q 0.5,27.5 0.5,24.5 L 0.5,3.5 Q 0.5,0.5 3.5,0.5 Z" fill="#1C2331"/>
   <line x1="70" y1="4" x2="70" y2="24" stroke="rgba(230,234,242,0.12)" stroke-width="1"/>
   <text x="35.0" y="17.8" text-anchor="middle" fill="#E6EAF2" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" letter-spacing="0.7">TEAHOUSE</text>
   <circle class="tea-dot" cx="81" cy="14" r="3.2" fill="#5CA4D6"/><circle cx="81" cy="14" r="5.5" fill="#5CA4D6" fill-opacity="0.16"/>
-  <text x="91" y="18" fill="#E6EAF2" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="600">巡检脚本 · Online</text>
+  <text x="91" y="18" fill="#E6EAF2" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="600">三花监工 · Coding</text>
 </svg>
