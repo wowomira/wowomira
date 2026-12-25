@@ -20,8 +20,8 @@
 
   <!-- Header -->
   <text x="24" y="30" fill="#666864" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10.5" letter-spacing="1.1">NO.01 // TEAHOUSE PROFILE</text>
-  <rect x="404" y="16" width="128" height="20" rx="2.5" fill="#F7E6E3" stroke="#D13B2B" stroke-opacity="0.45"/>
-  <text x="468.0" y="29.5" text-anchor="middle" fill="#D13B2B" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="600">听风写字 · Writing</text>
+  <rect x="402" y="16" width="130" height="20" rx="2.5" fill="#F7E6E3" stroke="#D13B2B" stroke-opacity="0.45"/>
+  <text x="467.0" y="29.5" text-anchor="middle" fill="#D13B2B" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="600">温杯候茶 · Building</text>
 
   <text x="24" y="57" fill="#1C1E1D" font-family="'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', Georgia, serif" font-size="20" font-weight="700" letter-spacing="0.8">等我半盏茶 · Wowo Mira</text>
   <text x="24" y="80" fill="#666864" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="12.5">偏爱极简实用与东方机能美学的独立折腾者，把日常繁琐的流程做成顺手</text><text x="24" y="99" fill="#666864" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="12.5">的小工具。</text>
