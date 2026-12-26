@@ -482,6 +482,9 @@ def render_koi_pond_svg(
     <mask id="koiM2_{uid}" maskUnits="userSpaceOnUse" x="0" y="0" width="168" height="69"><rect x="0" y="0" width="168" height="69" fill="url(#gM2_{uid})"/></mask>
     <mask id="koiM3_{uid}" maskUnits="userSpaceOnUse" x="0" y="0" width="168" height="69"><rect x="0" y="0" width="168" height="69" fill="url(#gM3_{uid})"/></mask>
     <mask id="koiM4_{uid}" maskUnits="userSpaceOnUse" x="0" y="0" width="168" height="69"><rect x="0" y="0" width="168" height="69" fill="url(#gM4_{uid})"/></mask>
+    <pattern id="wmPond_{uid}" width="216" height="84" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
+      <text x="12" y="32" fill="{theme['text']}" fill-opacity="{0.052 if theme_name == 'light' else 0.065}" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="1.2">© wowomira · 等我半盏茶</text>
+    </pattern>
     <style>
       @keyframes inkRipple {{
         0% {{ r: 4px; opacity: 0.78; stroke-width: 1.4; }}
@@ -536,6 +539,8 @@ def render_koi_pond_svg(
       </animateMotion>
       {koi_dart_node}
     </g>
+    <!-- Subtle diagonal anti-theft veil watermark inside pond -->
+    <rect x="{pond_x}" y="{pond_y}" width="{pond_w}" height="{pond_h}" fill="url(#wmPond_{uid})"/>
     <!-- Subtle integrated ownership watermark inside pond -->
     <text x="{pond_x + pond_w - 10}" y="{pond_y + pond_h - 7}" text-anchor="end" fill="{theme['muted']}" fill-opacity="0.38" font-family="{FONT_MONO}" font-size="8.2" letter-spacing="0.7">© wowomira · 等我半盏茶</text>
   </g>

@@ -272,7 +272,11 @@ def render_standee_svg(
     </radialGradient>
     <clipPath id="artClip_{theme_name}">
       <rect x="14" y="14" width="280" height="302" rx="2.5"/>
-    </clipPath>"""
+    </clipPath>
+    <pattern id="wmStandee_{theme_name}" width="156" height="88" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="8" y="34" fill="{theme['text']}" fill-opacity="{0.055 if theme_name == 'light' else 0.068}" font-family="{FONT_MONO}" font-size="9" font-weight="600" letter-spacing="1.1">© wowomira · 等我半盏茶</text>
+      <text x="64" y="78" fill="{theme['text']}" fill-opacity="{0.045 if theme_name == 'light' else 0.055}" font-family="{FONT_MONO}" font-size="8.5" letter-spacing="1.0">ORIGINAL OC</text>
+    </pattern>"""
 
     inner_frame = corner_brackets(14, 14, 280, 328, theme["frame"], arm=13.0, stroke_width=1.5)
 
@@ -298,6 +302,8 @@ def render_standee_svg(
   <!-- Clean Full-Body 32-bit RGBA OC Standee (zero white halo, complete sandals) -->
   <g clip-path="url(#artClip_{theme_name})">
     <image href="{standee_uri}" x="52" y="21" width="218" height="292" preserveAspectRatio="xMidYMid meet"/>
+    <!-- Subtle diagonal anti-theft veil watermark -->
+    <rect x="14" y="14" width="280" height="302" fill="url(#wmStandee_{theme_name})"/>
     <!-- Subtle integrated ownership watermark -->
     <text x="284" y="309" text-anchor="end" fill="{theme['muted']}" fill-opacity="0.34" font-family="{FONT_MONO}" font-size="8.2" letter-spacing="0.7">© wowomira</text>
   </g>

@@ -27,7 +27,7 @@
       <a name="banzhancha-about"><img alt="Teahouse Profile" src="https://wowomira.github.io/wowomira/assets/generated/about-light.svg" width="100%" /></a>
     </td>
     <td width="36.5%" align="center" valign="middle">
-      <a name="banzhancha-standee"><img alt="OC Standee Scroll" src="https://wowomira.github.io/wowomira/assets/generated/standee-light.svg" width="100%" /></a>
+      <a name="banzhancha-standee"><img alt="OC Standee Scroll" src="https://wowomira.github.io/wowomira/assets/generated/standee-light.svg?v=2" width="100%" /></a>
     </td>
   </tr>
 </table>
@@ -40,7 +40,7 @@
 <!-- 3. 卷三 · 笔耕录（中式动态锦鲤游墨池，纯展示无外跳） -->
 <a name="banzhancha-div3"><img alt="卷三 · 笔耕录" src="https://wowomira.github.io/wowomira/assets/generated/divider-03-light.svg" width="100%" /></a>
 
-<a name="banzhancha-koi"><img alt="锦鲤游墨池 · Contribution Pond" src="https://wowomira.github.io/wowomira/assets/generated/koi-pond-light.svg" width="100%" /></a>
+<a name="banzhancha-koi"><img alt="锦鲤游墨池 · Contribution Pond" src="https://wowomira.github.io/wowomira/assets/generated/koi-pond-light.svg?v=2" width="100%" /></a>
 
 <!-- 5. 卷尾 · 落款尾标（像素小人 + 汉印 + 自动同步印记） -->
 <a name="banzhancha-footer"><img alt="Teahouse Colophon Footer" src="https://wowomira.github.io/wowomira/assets/generated/footer-light.svg" width="100%" /></a>
