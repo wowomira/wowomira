@@ -544,6 +544,136 @@ def render_langs_svg(data: dict[str, Any], theme: dict[str, Any], theme_name: st
     )
 
 
+def render_portal_svg(
+    cfg: dict[str, Any],
+    theme: dict[str, Any],
+    theme_name: str,
+) -> str:
+    """Render the full-width 880x106 Oriental Moon-Gate Personal Site Portal plaque."""
+    width, height = 880, 106
+    uid = f"portal_{theme_name}"
+    links = cfg.get("links", {})
+    pt = cfg.get("portal", {})
+
+    site_url = str(links.get("site_url", "")).strip()
+    is_live = bool(site_url)
+    domain_text = (
+        str(links.get("site_value", "")).strip()
+        if is_live
+        else str(pt.get("domain_placeholder", "VPS · 独立站点筹备中"))
+    )
+    status_text = (
+        str(pt.get("status_live", "推门入座 ↗"))
+        if is_live
+        else str(pt.get("status_pending", "修葺待启"))
+    )
+    code = str(pt.get("code", "GATE // PERSONAL TEAHOUSE"))
+    title = str(pt.get("title", "等我半盏茶 · 独立茶室"))
+    subtitle = str(pt.get("subtitle", "笔记、器物志与独立数字客厅"))
+    seal_chars = str(pt.get("seal_chars", "茶室"))
+
+    dot_color = theme["accent"] if is_live else theme["seal"]
+    pill_fill = theme["seal"] if is_live else theme["seal_soft"]
+    pill_stroke = theme["seal"] if is_live else theme["frame_soft"]
+    pill_text = theme["seal_fg"] if is_live else theme["seal"]
+
+    pill_w = max(78, int(round(display_width(status_text) * 6.8 + 26)))
+    plaque_x = 516
+    plaque_w = 342
+    pill_x = plaque_x + plaque_w - pill_w - 10
+    domain_max_w = pill_x - (plaque_x + 32) - 10
+    domain_disp = truncate_display(domain_text, max(14, int(domain_max_w / 6.6)))
+
+    extra_defs = f"""
+    <radialGradient id="gateGlow_{uid}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{theme['seal']}" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="{theme['accent']}" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="{theme['accent']}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="plaqueBg_{uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{theme['surface_elevated']}"/>
+      <stop offset="100%" stop-color="{theme['surface']}"/>
+    </linearGradient>
+    <style>
+      @keyframes gatePulse_{uid} {{
+        0%, 100% {{ opacity: 1; transform: scale(1); }}
+        50% {{ opacity: 0.42; transform: scale(0.86); }}
+      }}
+      @keyframes lanternBreath_{uid} {{
+        0%, 100% {{ opacity: 0.88; }}
+        50% {{ opacity: 0.48; }}
+      }}
+      .gate-dot-{uid} {{
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: gatePulse_{uid} 2.6s ease-in-out infinite;
+      }}
+      .gate-glow-{uid} {{
+        animation: lanternBreath_{uid} 4.2s ease-in-out infinite;
+      }}
+    </style>
+"""
+
+    body = f"""
+  <!-- Subtle Chinese window-lattice hairline backdrop -->
+  <g stroke="{theme['frame_soft']}" stroke-width="0.7" opacity="0.26" fill="none">
+    <line x1="496" y1="16" x2="496" y2="90"/>
+    <path d="M 490 22 L 496 16 L 502 22"/>
+    <path d="M 490 84 L 496 90 L 502 84"/>
+    <rect x="20" y="13" width="840" height="80" rx="4" stroke-dasharray="2 6" opacity="0.35"/>
+  </g>
+
+  <!-- Left Moon-Gate & Teahouse Pavilion Emblem -->
+  <g transform="translate(58, 53)">
+    <circle cx="0" cy="0" r="34" fill="url(#gateGlow_{uid})" class="gate-glow-{uid}"/>
+    <circle cx="0" cy="0" r="28" fill="{theme['moon_bg']}" stroke="{theme['moon_stroke']}" stroke-width="1.35"/>
+    <circle cx="0" cy="0" r="23.5" fill="none" stroke="{theme['accent_line']}" stroke-width="0.85" stroke-dasharray="3 2.5"/>
+    <!-- Minimalist Song-Dynasty eave + moon arch -->
+    <path d="M -15 -3 Q 0 -13 15 -3" fill="none" stroke="{theme['text']}" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M -12 0 L 12 0" stroke="{theme['seal']}" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M -9 1 L -9 13 M 9 1 L 9 13" stroke="{theme['text']}" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M -5 13 A 5 5 0 0 1 5 13" fill="{theme['seal_soft']}" stroke="{theme['seal']}" stroke-width="1.1"/>
+    <line x1="-13" y1="13.5" x2="13" y2="13.5" stroke="{theme['accent']}" stroke-width="1.3" stroke-linecap="round"/>
+    <!-- Hanging tiny lantern dot -->
+    <circle cx="0" cy="-6.5" r="2" fill="{theme['seal']}" class="gate-glow-{uid}"/>
+  </g>
+
+  <!-- Center-Left Title & Poetic Subtitle -->
+  <text x="104" y="31" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="1.4">{esc(code)}</text>
+  <text x="104" y="57" fill="{theme['text']}" font-family="{FONT_SERIF}" font-size="18.5" font-weight="700" letter-spacing="1.2">{esc(title)}</text>
+
+  <!-- Small Han Seal beside title -->
+  <rect x="314" y="40" width="38" height="20" rx="3" fill="{theme['seal']}" opacity="0.92"/>
+  <rect x="316" y="42" width="34" height="16" rx="2" fill="none" stroke="{theme['seal_fg']}" stroke-width="0.7" opacity="0.65"/>
+  <text x="333" y="54" text-anchor="middle" fill="{theme['seal_fg']}" font-family="{FONT_SERIF}" font-size="10.5" font-weight="700" letter-spacing="1.2">{esc(seal_chars)}</text>
+
+  <text x="104" y="80" fill="{theme['muted']}" font-family="{FONT_SANS}" font-size="12" letter-spacing="0.4">{esc(subtitle)}</text>
+
+  <!-- Right-Side Elevated Domain Nameplate & Gate Pill -->
+  <g>
+    <rect x="{plaque_x}" y="27" width="{plaque_w}" height="52" rx="6" fill="url(#plaqueBg_{uid})" stroke="{theme['border_strong']}" stroke-width="1.15"/>
+    <line x1="{plaque_x + 8}" y1="28.3" x2="{plaque_x + plaque_w - 8}" y2="28.3" stroke="{theme['highlight']}" stroke-width="1"/>
+    <!-- Breathing status dot -->
+    <circle cx="{plaque_x + 20}" cy="53" r="4.2" fill="{dot_color}" class="gate-dot-{uid}"/>
+    <circle cx="{plaque_x + 20}" cy="53" r="7.2" fill="{dot_color}" opacity="0.16"/>
+    <!-- Domain / VPS status text -->
+    <text x="{plaque_x + 34}" y="57.5" fill="{theme['text']}" font-family="{FONT_MONO}" font-size="12.2" font-weight="600" letter-spacing="0.3">{esc(domain_disp)}</text>
+    <!-- Right action / status seal pill -->
+    <rect x="{pill_x}" y="38" width="{pill_w}" height="30" rx="4.5" fill="{pill_fill}" stroke="{pill_stroke}" stroke-width="1"/>
+    <text x="{pill_x + pill_w / 2:.1f}" y="57" text-anchor="middle" fill="{pill_text}" font-family="{FONT_SANS}" font-size="11.5" font-weight="700" letter-spacing="0.6">{esc(status_text)}</text>
+  </g>
+"""
+    return card_shell(
+        width,
+        height,
+        theme,
+        uid,
+        body,
+        aria_label="Personal Site Portal",
+        extra_defs=extra_defs,
+    )
+
+
 def render_footer_svg(
     cfg: dict[str, Any],
     theme: dict[str, Any],
@@ -715,6 +845,9 @@ def generate_all(
             f"badge-status-{theme_name}.svg",
             render_badge_svg(links["status_label"], daily_status, theme, theme_name, kind="subtle", pulse=True, uid=f"status_{theme_name}"),
         )
+
+        # 1.5 Personal Site Portal plaque
+        save(f"portal-{theme_name}.svg", render_portal_svg(cfg, theme, theme_name))
 
         # 2. Section fish-tail dividers
         for div in cfg["dividers"]["items"]:

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="106" viewBox="0 0 880 106" role="img" aria-label="Personal Site Portal">
+  <metadata>© wowomira (等我半盏茶) · Original Visual Assets · All Rights Reserved. Unauthorized copying, redistribution, or commercial use is prohibited.</metadata>
+  <defs>
+    <style>svg, text, tspan, image, g, rect, path { user-select: none; -webkit-user-select: none; -moz-user-select: none; -webkit-user-drag: none; pointer-events: none; }</style>
+    <linearGradient id="bg_portal_light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5F0E4"/>
+      <stop offset="100%" stop-color="#ECE4D2"/>
+    </linearGradient>
+    <radialGradient id="ambient_portal_light" cx="92%" cy="6%" r="58%">
+      <stop offset="0%" stop-color="rgba(22,93,79,0.13)"/>
+      <stop offset="100%" stop-color="#F5F0E4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="topBar_portal_light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#165D4F" stop-opacity="0.96"/>
+      <stop offset="36%" stop-color="#C83224" stop-opacity="0.86"/>
+      <stop offset="84%" stop-color="#C83224" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid_portal_light" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(22,93,79,0.065)" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="gateGlow_portal_light" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C83224" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#165D4F" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#165D4F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="plaqueBg_portal_light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#F5F0E4"/>
+    </linearGradient>
+    <style>
+      @keyframes gatePulse_portal_light {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.42; transform: scale(0.86); }
+      }
+      @keyframes lanternBreath_portal_light {
+        0%, 100% { opacity: 0.88; }
+        50% { opacity: 0.48; }
+      }
+      .gate-dot-portal_light {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: gatePulse_portal_light 2.6s ease-in-out infinite;
+      }
+      .gate-glow-portal_light {
+        animation: lanternBreath_portal_light 4.2s ease-in-out infinite;
+      }
+    </style>
+
+  </defs>
+  <!-- Tactile base shadow edge -->
+  <rect x="1" y="2" width="878" height="104" rx="5" fill="rgba(28,30,29,0.09)"/>
+  <!-- Primary card surface -->
+  <rect x="0.75" y="0.75" width="878.5" height="103.75" rx="5" fill="url(#bg_portal_light)" stroke="rgba(28,30,29,0.22)" stroke-width="1.2"/>
+  <!-- Subtle ambient corner glow -->
+  <rect x="1.5" y="1.5" width="877" height="102.25" rx="4.2" fill="url(#ambient_portal_light)"/>
+  <rect x="1.5" y="1.5" width="877" height="103" rx="4.5" fill="url(#grid_portal_light)"/>
+  <!-- Inner top specular highlight line for crisp elevation -->
+  <line x1="6" y1="2.2" x2="874" y2="2.2" stroke="rgba(255,255,255,0.88)" stroke-width="1"/>
+  <!-- Accent crest bar -->
+  <rect x="1.5" y="1.2" width="877" height="2.6" rx="1.3" fill="url(#topBar_portal_light)"/>
+  <g fill="none" stroke="rgba(150,46,36,0.38)" stroke-width="1.25" stroke-linecap="square"><path d="M 8.5,18.0 L 8.5,8.5 L 18.0,8.5"/><path d="M 862.0,8.5 L 871.5,8.5 L 871.5,18.0"/><path d="M 8.5,88.0 L 8.5,97.5 L 18.0,97.5"/><path d="M 862.0,97.5 L 871.5,97.5 L 871.5,88.0"/></g>
+
+  <!-- Subtle Chinese window-lattice hairline backdrop -->
+  <g stroke="rgba(150,46,36,0.38)" stroke-width="0.7" opacity="0.26" fill="none">
+    <line x1="496" y1="16" x2="496" y2="90"/>
+    <path d="M 490 22 L 496 16 L 502 22"/>
+    <path d="M 490 84 L 496 90 L 502 84"/>
+    <rect x="20" y="13" width="840" height="80" rx="4" stroke-dasharray="2 6" opacity="0.35"/>
+  </g>
+
+  <!-- Left Moon-Gate & Teahouse Pavilion Emblem -->
+  <g transform="translate(58, 53)">
+    <circle cx="0" cy="0" r="34" fill="url(#gateGlow_portal_light)" class="gate-glow-portal_light"/>
+    <circle cx="0" cy="0" r="28" fill="#FFFDF8" stroke="rgba(150,46,36,0.42)" stroke-width="1.35"/>
+    <circle cx="0" cy="0" r="23.5" fill="none" stroke="rgba(22,93,79,0.40)" stroke-width="0.85" stroke-dasharray="3 2.5"/>
+    <!-- Minimalist Song-Dynasty eave + moon arch -->
+    <path d="M -15 -3 Q 0 -13 15 -3" fill="none" stroke="#151817" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M -12 0 L 12 0" stroke="#C83224" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M -9 1 L -9 13 M 9 1 L 9 13" stroke="#151817" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M -5 13 A 5 5 0 0 1 5 13" fill="#F7DFDC" stroke="#C83224" stroke-width="1.1"/>
+    <line x1="-13" y1="13.5" x2="13" y2="13.5" stroke="#165D4F" stroke-width="1.3" stroke-linecap="round"/>
+    <!-- Hanging tiny lantern dot -->
+    <circle cx="0" cy="-6.5" r="2" fill="#C83224" class="gate-glow-portal_light"/>
+  </g>
+
+  <!-- Center-Left Title & Poetic Subtitle -->
+  <text x="104" y="31" fill="#165D4F" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700" letter-spacing="1.4">GATE // PERSONAL TEAHOUSE</text>
+  <text x="104" y="57" fill="#151817" font-family="'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', Georgia, serif" font-size="18.5" font-weight="700" letter-spacing="1.2">等我半盏茶 · 独立茶室</text>
+
+  <!-- Small Han Seal beside title -->
+  <rect x="314" y="40" width="38" height="20" rx="3" fill="#C83224" opacity="0.92"/>
+  <rect x="316" y="42" width="34" height="16" rx="2" fill="none" stroke="#FFFDF9" stroke-width="0.7" opacity="0.65"/>
+  <text x="333" y="54" text-anchor="middle" fill="#FFFDF9" font-family="'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', Georgia, serif" font-size="10.5" font-weight="700" letter-spacing="1.2">茶室</text>
+
+  <text x="104" y="80" fill="#484D4A" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="12" letter-spacing="0.4">笔记、器物志与独立数字客厅</text>
+
+  <!-- Right-Side Elevated Domain Nameplate & Gate Pill -->
+  <g>
+    <rect x="516" y="27" width="342" height="52" rx="6" fill="url(#plaqueBg_portal_light)" stroke="rgba(28,30,29,0.38)" stroke-width="1.15"/>
+    <line x1="524" y1="28.3" x2="850" y2="28.3" stroke="rgba(255,255,255,0.88)" stroke-width="1"/>
+    <!-- Breathing status dot -->
+    <circle cx="536" cy="53" r="4.2" fill="#C83224" class="gate-dot-portal_light"/>
+    <circle cx="536" cy="53" r="7.2" fill="#C83224" opacity="0.16"/>
+    <!-- Domain / VPS status text -->
+    <text x="550" y="57.5" fill="#151817" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="12.2" font-weight="600" letter-spacing="0.3">VPS · 独立站点筹备中</text>
+    <!-- Right action / status seal pill -->
+    <rect x="768" y="38" width="80" height="30" rx="4.5" fill="#F7DFDC" stroke="rgba(150,46,36,0.38)" stroke-width="1"/>
+    <text x="808.0" y="57" text-anchor="middle" fill="#C83224" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.6">修葺待启</text>
+  </g>
+
+</svg>

@@ -13,8 +13,9 @@ banner_alt = "等我半盏茶 Hero Banner"
 
 [links]
 site_label = "SITE"
-site_value = "wowomira.github.io"
-site_url = "https://wowomira.github.io"
+# 部署 VPS 个人站后只需改下面两行，顶部铭牌与独立茶室门帖将自动同步为新域名
+site_value = "独立茶室 · 筹备中"
+site_url = ""
 
 email_label = "MAIL"
 email_value = "daiyijieroz@outlook.com"
@@ -32,6 +33,15 @@ daily_statuses = [
   "折腾器物 · Crafting",
   "听风写字 · Writing",
 ]
+
+[portal]
+code = "GATE // PERSONAL TEAHOUSE"
+title = "等我半盏茶 · 独立茶室"
+subtitle = "笔记、器物志与独立数字客厅"
+domain_placeholder = "VPS · 独立站点筹备中"
+status_pending = "修葺待启"
+status_live = "推门入座 ↗"
+seal_chars = "茶室"
 
 [about]
 code = "NO.01 // TEAHOUSE PROFILE"
