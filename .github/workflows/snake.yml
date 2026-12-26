@@ -1,15 +1,9 @@
-name: Generate Contribution Snake
+name: Generate Contribution Snake (Legacy Manual Only)
 
+# Replaced by BanZhanCha Ink Koi Contribution Pond in update-cards.yml.
+# Kept manual-only for archival reference.
 on:
-  schedule:
-    - cron: "0 1 * * *"
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - ".github/workflows/snake.yml"
-      - "scripts/polish_snake.py"
 
 permissions:
   contents: write

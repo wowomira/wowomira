@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the full BanZhanCha dual-theme SVG suite for the GitHub Profile."""
+"""Generate the full BanZhanCha high-contrast dual-theme SVG suite for the GitHub Profile."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from koi_pond import fetch_contribution_calendar, render_koi_pond_svg
 from svg_theme import (
     FONT_MONO,
     FONT_SANS,
@@ -73,7 +74,7 @@ def build_offline_data(cfg: dict[str, Any]) -> dict[str, Any]:
             {
                 "name": item["repo"],
                 "description": item.get("fallback_desc", ""),
-                "language": "Python" if "net" in item["repo"] else "HTML",
+                "language": "Python" if "net" in item["repo"] else ("PowerShell" if "pc" in item["repo"] else "HTML"),
                 "stargazers_count": 0,
                 "forks_count": 0,
                 "html_url": f"https://github.com/{username}/{item['repo']}",
@@ -81,15 +82,15 @@ def build_offline_data(cfg: dict[str, Any]) -> dict[str, Any]:
         )
     return {
         "username": username,
-        "public_repos": max(len(featured) + 1, 3),
+        "public_repos": max(len(featured) + 1, 4),
         "followers": 0,
         "total_stars": 0,
         "total_forks": 0,
         "top_langs": [
-            {"name": "Python", "pct": 54.0},
-            {"name": "HTML", "pct": 22.0},
-            {"name": "CSS", "pct": 14.0},
-            {"name": "JavaScript", "pct": 10.0},
+            {"name": "Python", "pct": 67.9},
+            {"name": "PowerShell", "pct": 24.1},
+            {"name": "TypeScript", "pct": 7.5},
+            {"name": "CSS", "pct": 0.5},
         ],
         "featured": featured,
     }
@@ -169,58 +170,64 @@ def render_about_svg(
     theme_name: str,
     daily_status: str,
 ) -> str:
-    """Render the left Bento Teahouse Profile card (556x348)."""
+    """Render the left Bento Teahouse Profile card (556x356) with strong contrast."""
     about = cfg["about"]
-    width, height = 556, 348
+    width, height = 556, 356
+    well = theme.get("surface_well", theme["surface_2"])
+    elev = theme.get("surface_elevated", theme["surface"])
+    highlight = theme.get("highlight", "rgba(255,255,255,0.22)")
+
     sub_lines = wrap_cjk_lines(about["subtitle"], max_width=64, max_lines=2)
     sub_svg = "".join(
-        f'<text x="24" y="{80 + i * 19}" fill="{theme["muted"]}" font-family="{FONT_SANS}" font-size="12.5">{esc(line)}</text>'
+        f'<text x="24" y="{80 + i * 19}" fill="{theme["muted"]}" font-family="{FONT_SANS}" font-size="12.6">{esc(line)}</text>'
         for i, line in enumerate(sub_lines)
     )
 
     items_svg: list[str] = []
-    y_cursor = 136
+    y_cursor = 138
     for idx, item in enumerate(about["focus_items"][:3]):
         is_seal = idx == 1
         pill_bg = theme["seal_soft"] if is_seal else theme["accent_soft"]
         pill_fg = theme["seal"] if is_seal else theme["accent"]
-        desc_lines = wrap_cjk_lines(item["desc"], max_width=64, max_lines=2)
+        desc_lines = wrap_cjk_lines(item["desc"], max_width=62, max_lines=2)
         desc_rendered = "".join(
-            f'<text x="58" y="{y_cursor + 20 + li * 16}" fill="{theme["muted"]}" font-family="{FONT_SANS}" font-size="11.8">{esc(dl)}</text>'
+            f'<text x="60" y="{y_cursor + 20 + li * 16}" fill="{theme["muted"]}" font-family="{FONT_SANS}" font-size="12">{esc(dl)}</text>'
             for li, dl in enumerate(desc_lines)
         )
         items_svg.append(
-            f'<rect x="24" y="{y_cursor - 12}" width="24" height="17" rx="2.5" fill="{pill_bg}" stroke="{pill_fg}" stroke-opacity="0.35"/>'
-            f'<text x="36" y="{y_cursor}" text-anchor="middle" fill="{pill_fg}" font-family="{FONT_MONO}" font-size="10" font-weight="700">{esc(item["index"])}</text>'
-            f'<text x="58" y="{y_cursor + 1}" fill="{theme["text"]}" font-family="{FONT_SANS}" font-size="13.2" font-weight="700">{esc(item["title"])}</text>'
+            f'<rect x="24" y="{y_cursor - 13}" width="26" height="19" rx="3" fill="{pill_bg}" stroke="{pill_fg}" stroke-opacity="0.58" stroke-width="1"/>'
+            f'<text x="37" y="{y_cursor + 0.5}" text-anchor="middle" fill="{pill_fg}" font-family="{FONT_MONO}" font-size="10.2" font-weight="700">{esc(item["index"])}</text>'
+            f'<text x="60" y="{y_cursor + 1}" fill="{theme["text"]}" font-family="{FONT_SANS}" font-size="13.5" font-weight="700">{esc(item["title"])}</text>'
             f"{desc_rendered}"
         )
         y_cursor += 46 if len(desc_lines) == 1 else 56
 
-    status_w = max(116, int(display_width(daily_status) * 6.5 + 22))
+    status_w = max(124, int(display_width(daily_status) * 6.6 + 24))
     status_x = width - 24 - status_w
 
     body = f"""
   <!-- Header -->
-  <text x="24" y="30" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10.5" letter-spacing="1.1">{esc(about['code'])}</text>
-  <rect x="{status_x}" y="16" width="{status_w}" height="20" rx="2.5" fill="{theme['seal_soft']}" stroke="{theme['seal']}" stroke-opacity="0.45"/>
-  <text x="{status_x + status_w / 2:.1f}" y="29.5" text-anchor="middle" fill="{theme['seal']}" font-family="{FONT_SANS}" font-size="10.2" font-weight="600">{esc(daily_status)}</text>
+  <text x="24" y="30" fill="{theme['subtle']}" font-family="{FONT_MONO}" font-size="10.6" font-weight="600" letter-spacing="1.1">{esc(about['code'])}</text>
+  <rect x="{status_x}" y="15.5" width="{status_w}" height="21" rx="3.5" fill="{elev}" stroke="{theme['seal']}" stroke-opacity="0.65" stroke-width="1.1"/>
+  <rect x="{status_x + 1}" y="16.5" width="3.2" height="19" rx="1.2" fill="{theme['seal']}"/>
+  <text x="{status_x + status_w / 2 + 2:.1f}" y="29.8" text-anchor="middle" fill="{theme['seal']}" font-family="{FONT_SANS}" font-size="10.4" font-weight="700">{esc(daily_status)}</text>
 
-  <text x="24" y="57" fill="{theme['text']}" font-family="{FONT_SERIF}" font-size="20" font-weight="700" letter-spacing="0.8">{esc(about['title'])}</text>
+  <text x="24" y="57" fill="{theme['text']}" font-family="{FONT_SERIF}" font-size="20.5" font-weight="700" letter-spacing="0.9">{esc(about['title'])}</text>
   {sub_svg}
 
-  <!-- Subtle rule -->
-  <line x1="24" y1="112" x2="532" y2="112" stroke="{theme['border']}" stroke-width="1"/>
-  <rect x="24" y="110.5" width="38" height="3" rx="1.5" fill="{theme['accent']}"/>
+  <!-- Crisp structural divider -->
+  <line x1="24" y1="113" x2="532" y2="113" stroke="{theme['border']}" stroke-width="1.1"/>
+  <rect x="24" y="111.5" width="42" height="3.2" rx="1.5" fill="{theme['accent']}"/>
 
   <!-- 3 Focus Pillars -->
   {"".join(items_svg)}
 
-  <!-- Quote Plaque -->
-  <rect x="24" y="274" width="508" height="54" rx="3.5" fill="{theme['surface_2']}" stroke="{theme['border']}"/>
-  <rect x="24" y="274" width="3.5" height="54" rx="1.5" fill="{theme['seal']}"/>
-  <text x="40" y="296" fill="{theme['text']}" font-family="{FONT_SERIF}" font-size="13" font-weight="700" letter-spacing="0.6">{esc(about['quote_zh'])}</text>
-  <text x="40" y="316" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10.6" font-style="italic">{esc(about['quote_en'])}</text>
+  <!-- Recessed Quote Plaque with elevated edge -->
+  <rect x="24" y="278" width="508" height="56" rx="4" fill="{well}" stroke="{theme['border_strong']}" stroke-width="1"/>
+  <line x1="28" y1="279.2" x2="528" y2="279.2" stroke="{highlight}" stroke-width="0.7" opacity="0.5"/>
+  <rect x="24" y="278" width="4" height="56" rx="1.8" fill="{theme['seal']}"/>
+  <text x="41" y="301" fill="{theme['text']}" font-family="{FONT_SERIF}" font-size="13.4" font-weight="700" letter-spacing="0.7">{esc(about['quote_zh'])}</text>
+  <text x="41" y="321" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10.8" font-style="italic">{esc(about['quote_en'])}</text>
 """
     return card_shell(
         width,
@@ -238,63 +245,67 @@ def render_standee_svg(
     theme_name: str,
     repo_root: Path,
 ) -> str:
-    """Render the right Bento Eastern Scroll Standee card (308x348)."""
-    width, height = 308, 348
+    """Render the right Bento Oriental Moon-Gate Scroll Standee card (308x356)."""
+    width, height = 308, 356
     st = cfg["standee"]
     standee_uri = encode_image_data_uri(repo_root / st["image_path"])
     seal_uri = encode_image_data_uri(repo_root / theme["seal_image"])
+    moon_bg = theme.get("moon_bg", theme["surface_elevated"])
+    moon_stroke = theme.get("moon_stroke", theme["frame"])
+    well = theme.get("surface_well", theme["surface_2"])
 
     vertical_chars = list(st["vertical_caption"])
     v_text = "".join(
-        f'<text x="31" y="{66 + i * 20}" text-anchor="middle" fill="{theme["muted"]}" font-family="{FONT_SERIF}" font-size="13" font-weight="700">{esc(ch)}</text>'
+        f'<text x="30" y="{66 + i * 20}" text-anchor="middle" fill="{theme["muted"]}" font-family="{FONT_SERIF}" font-size="13" font-weight="700">{esc(ch)}</text>'
         for i, ch in enumerate(vertical_chars)
     )
 
     extra_defs = f"""
-    <radialGradient id="moon_{theme_name}" cx="50%" cy="46%" r="50%">
-      <stop offset="0%" stop-color="{theme['glow_1']}" stop-opacity="1"/>
-      <stop offset="68%" stop-color="{theme['glow_2']}" stop-opacity="0.65"/>
+    <radialGradient id="moon_{theme_name}" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="{moon_bg}" stop-opacity="0.96"/>
+      <stop offset="72%" stop-color="{theme['glow_1']}" stop-opacity="0.82"/>
       <stop offset="100%" stop-color="{theme['surface']}" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="fadeBottom_{theme_name}" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="{theme['surface']}" stop-opacity="0"/>
-      <stop offset="72%" stop-color="{theme['surface_end']}" stop-opacity="0.88"/>
-      <stop offset="100%" stop-color="{theme['surface_end']}" stop-opacity="1"/>
-    </linearGradient>
+    <radialGradient id="floorShadow_{theme_name}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{theme['shadow']}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="{theme['shadow']}" stop-opacity="0"/>
+    </radialGradient>
     <clipPath id="artClip_{theme_name}">
-      <rect x="14" y="14" width="280" height="296" rx="2"/>
+      <rect x="14" y="14" width="280" height="302" rx="2.5"/>
     </clipPath>"""
 
-    inner_frame = corner_brackets(14, 14, 280, 320, theme["frame"], arm=12.0, stroke_width=1.4)
+    inner_frame = corner_brackets(14, 14, 280, 328, theme["frame"], arm=13.0, stroke_width=1.5)
 
     body = f"""
-  <!-- Inner scroll double frame -->
-  <rect x="14" y="14" width="280" height="320" rx="2" fill="none" stroke="{theme['frame_soft']}" stroke-width="1"/>
+  <!-- Recessed scroll alcove & double frame -->
+  <rect x="14" y="14" width="280" height="328" rx="2.5" fill="{well}" fill-opacity="0.45" stroke="{theme['frame_soft']}" stroke-width="1.1"/>
   {inner_frame}
 
-  <!-- Celestial moon halo behind standee -->
-  <circle cx="158" cy="158" r="108" fill="url(#moon_{theme_name})"/>
-  <circle cx="158" cy="158" r="96" fill="none" stroke="{theme['accent_line']}" stroke-width="1" stroke-dasharray="4 5"/>
-  <circle cx="158" cy="158" r="82" fill="none" stroke="{theme['frame_soft']}" stroke-width="0.7"/>
+  <!-- Oriental Moon-Gate Backdrop (high-contrast framing for full-body character) -->
+  <circle cx="160" cy="158" r="110" fill="url(#moon_{theme_name})"/>
+  <circle cx="160" cy="158" r="102" fill="{moon_bg}" fill-opacity="0.58" stroke="{moon_stroke}" stroke-width="1.25"/>
+  <circle cx="160" cy="158" r="93" fill="none" stroke="{theme['accent_line']}" stroke-width="1" stroke-dasharray="4 5"/>
+  <ellipse cx="164" cy="301" rx="74" ry="8" fill="url(#floorShadow_{theme_name})"/>
 
   <!-- Vertical Eastern caption (left) -->
-  <line x1="31" y1="32" x2="31" y2="48" stroke="{theme['seal']}" stroke-width="1.2"/>
+  <line x1="30" y1="30" x2="30" y2="48" stroke="{theme['seal']}" stroke-width="1.5"/>
   {v_text}
-  <line x1="31" y1="{66 + len(vertical_chars) * 20 - 4}" x2="31" y2="{66 + len(vertical_chars) * 20 + 18}" stroke="{theme['border_strong']}" stroke-width="0.9"/>
+  <line x1="30" y1="{66 + len(vertical_chars) * 20 - 3}" x2="30" y2="{66 + len(vertical_chars) * 20 + 20}" stroke="{theme['border_strong']}" stroke-width="1"/>
 
   <!-- Embedded Han Seal (top-right) -->
-  <image href="{seal_uri}" x="244" y="24" width="40" height="40" opacity="0.88"/>
+  <image href="{seal_uri}" x="244" y="23" width="40" height="40" opacity="0.92"/>
 
-  <!-- Embedded OC Standee -->
+  <!-- Clean Full-Body 32-bit RGBA OC Standee (zero white halo, complete sandals) -->
   <g clip-path="url(#artClip_{theme_name})">
-    <image href="{standee_uri}" x="52" y="24" width="210" height="288" preserveAspectRatio="xMidYMin meet"/>
-    <rect x="14" y="274" width="280" height="38" fill="url(#fadeBottom_{theme_name})"/>
+    <image href="{standee_uri}" x="52" y="21" width="218" height="292" preserveAspectRatio="xMidYMid meet"/>
+    <!-- Subtle integrated ownership watermark -->
+    <text x="284" y="309" text-anchor="end" fill="{theme['muted']}" fill-opacity="0.34" font-family="{FONT_MONO}" font-size="8.2" letter-spacing="0.7">© wowomira</text>
   </g>
 
   <!-- Bottom technical plaque -->
-  <line x1="22" y1="308" x2="286" y2="308" stroke="{theme['border']}" stroke-width="1"/>
-  <text x="24" y="324" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9.8" letter-spacing="0.9">{esc(st['code'])}</text>
-  <text x="284" y="324" text-anchor="end" fill="{theme['seal']}" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" letter-spacing="0.8">{esc(st['footer_tag'])}</text>
+  <line x1="22" y1="316" x2="286" y2="316" stroke="{theme['border']}" stroke-width="1.1"/>
+  <text x="24" y="332" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="9.9" font-weight="600" letter-spacing="0.9">{esc(st['code'])}</text>
+  <text x="284" y="332" text-anchor="end" fill="{theme['seal']}" font-family="{FONT_MONO}" font-size="9.9" font-weight="700" letter-spacing="0.8">{esc(st['footer_tag'])}</text>
 """
     return card_shell(
         width,
@@ -309,16 +320,19 @@ def render_standee_svg(
 
 
 def render_toolbox_svg(cfg: dict[str, Any], theme: dict[str, Any], theme_name: str) -> str:
-    """Render the full-width 3-column Toolbox artifact matrix (880x208)."""
-    width, height = 880, 208
+    """Render the full-width 3-column Toolbox artifact matrix (880x214) with true depth."""
+    width, height = 880, 214
     tb = cfg["toolbox"]
-    cols_svg: list[str] = []
+    well = theme.get("surface_well", theme["surface_2"])
+    elev = theme.get("surface_elevated", theme["surface"])
+    highlight = theme.get("highlight", "rgba(255,255,255,0.22)")
 
+    cols_svg: list[str] = []
     col_w = 268
     col_gap = 14
     start_x = 24
     col_y = 62
-    col_h = 126
+    col_h = 132
 
     for idx, grp in enumerate(tb["groups"][:3]):
         cx = start_x + idx * (col_w + col_gap)
@@ -329,29 +343,30 @@ def render_toolbox_svg(cfg: dict[str, Any], theme: dict[str, Any], theme_name: s
         for pidx, label in enumerate(grp["items"][:6]):
             pcol = pidx % 2
             prow = pidx // 2
-            px = cx + 12 + pcol * 124
-            py = col_y + 36 + prow * 28
-            pw = 118
+            px = cx + 11 + pcol * 125
+            py = col_y + 38 + prow * 29
+            pw = 120
             pills.append(
-                f'<rect x="{px}" y="{py}" width="{pw}" height="22" rx="3" fill="{theme["surface"]}" stroke="{theme["border"]}"/>'
-                f'<rect x="{px + 7}" y="{py + 8}" width="5" height="5" rx="1" fill="{dot_color}" transform="rotate(45 {px + 9.5} {py + 10.5})"/>'
-                f'<text x="{px + 18}" y="{py + 14.8}" fill="{theme["text"]}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600">{esc(truncate_display(label, 14.5))}</text>'
+                f'<rect x="{px}" y="{py}" width="{pw}" height="23" rx="3.5" fill="{elev}" stroke="{theme["border_strong"]}" stroke-width="1"/>'
+                f'<line x1="{px + 3}" y1="{py + 1.1}" x2="{px + pw - 3}" y2="{py + 1.1}" stroke="{highlight}" stroke-width="0.8"/>'
+                f'<rect x="{px + 8}" y="{py + 8.5}" width="5.2" height="5.2" rx="1" fill="{dot_color}" transform="rotate(45 {px + 10.6} {py + 11.1})"/>'
+                f'<text x="{px + 19.5}" y="{py + 15.2}" fill="{theme["text"]}" font-family="{FONT_MONO}" font-size="10.7" font-weight="600">{esc(truncate_display(label, 14.5))}</text>'
             )
 
         cols_svg.append(
-            f'<rect x="{cx}" y="{col_y}" width="{col_w}" height="{col_h}" rx="3.5" fill="{theme["surface_2"]}" stroke="{theme["border"]}"/>'
-            f'<rect x="{cx + 12}" y="{col_y + 12}" width="18" height="2.5" rx="1.2" fill="{dot_color}"/>'
-            f'<text x="{cx + 36}" y="{col_y + 17}" fill="{theme["muted"]}" font-family="{FONT_MONO}" font-size="10.2" font-weight="700" letter-spacing="0.9">{esc(grp["index"])} / {esc(grp["name"])}</text>'
-            f'<line x1="{cx + 12}" y1="{col_y + 26}" x2="{cx + col_w - 12}" y2="{col_y + 26}" stroke="{theme["border"]}" stroke-width="0.9"/>'
+            f'<rect x="{cx}" y="{col_y}" width="{col_w}" height="{col_h}" rx="4" fill="{well}" stroke="{theme["border"]}" stroke-width="1.1"/>'
+            f'<rect x="{cx + 12}" y="{col_y + 12.5}" width="18" height="3" rx="1.4" fill="{dot_color}"/>'
+            f'<text x="{cx + 36}" y="{col_y + 18}" fill="{theme["text"]}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="0.9">{esc(grp["index"])} / {esc(grp["name"])}</text>'
+            f'<line x1="{cx + 12}" y1="{col_y + 28}" x2="{cx + col_w - 12}" y2="{col_y + 28}" stroke="{theme["border"]}" stroke-width="1"/>'
             f'{"".join(pills)}'
         )
 
     body = f"""
-  <rect x="24" y="20" width="22" height="3" rx="1.5" fill="{theme['accent']}"/>
-  <text x="54" y="25.5" fill="{theme['text']}" font-family="{FONT_SERIF}" font-size="16" font-weight="700" letter-spacing="0.8">{esc(tb['title'])}</text>
-  <text x="130" y="25" fill="{theme['muted']}" font-family="{FONT_SANS}" font-size="12">·  {esc(tb['subtitle'])}</text>
-  <text x="856" y="24.5" text-anchor="end" fill="{theme['subtle']}" font-family="{FONT_MONO}" font-size="10.5" letter-spacing="1">{esc(tb['code'])}</text>
-  <line x1="24" y1="44" x2="856" y2="44" stroke="{theme['border']}" stroke-width="1"/>
+  <rect x="24" y="20" width="22" height="3.2" rx="1.5" fill="{theme['accent']}"/>
+  <text x="54" y="26.5" fill="{theme['text']}" font-family="{FONT_SERIF}" font-size="16.5" font-weight="700" letter-spacing="0.9">{esc(tb['title'])}</text>
+  <text x="132" y="26" fill="{theme['muted']}" font-family="{FONT_SANS}" font-size="12.2">·  {esc(tb['subtitle'])}</text>
+  <text x="856" y="25.5" text-anchor="end" fill="{theme['subtle']}" font-family="{FONT_MONO}" font-size="10.6" font-weight="600" letter-spacing="1">{esc(tb['code'])}</text>
+  <line x1="24" y1="45" x2="856" y2="45" stroke="{theme['border']}" stroke-width="1.1"/>
   {"".join(cols_svg)}
 """
     return card_shell(
@@ -377,39 +392,41 @@ def render_project_card_svg(
     theme_name: str,
     uid: str,
 ) -> str:
-    """Render a unified 432x160 Featured Works Bento card (Public or Local Lab)."""
-    width, height = 432, 160
+    """Render a unified 432x164 Featured Works Bento card with high contrast."""
+    width, height = 432, 164
     lang_colors = theme.get("lang_colors", {})
     lang_color = lang_colors.get(lang, theme["seal"] if is_lab else theme["accent"])
+    elev = theme.get("surface_elevated", theme["surface"])
 
     badge_bg = theme["seal_soft"] if is_lab else theme["accent_soft"]
     badge_fg = theme["seal"] if is_lab else theme["accent"]
-    badge_w = max(62, int(len(badge) * 6.8 + 18))
+    badge_w = max(64, int(len(badge) * 6.9 + 18))
     badge_x = width - 22 - badge_w
 
-    desc_lines = wrap_cjk_lines(desc, max_width=48, max_lines=2)
+    desc_lines = wrap_cjk_lines(desc, max_width=47, max_lines=2)
     desc_svg = "".join(
-        f'<text x="22" y="{73 + i * 20}" fill="{theme["muted"]}" font-family="{FONT_SANS}" font-size="12.6">{esc(line)}</text>'
+        f'<text x="22" y="{74 + i * 20.5}" fill="{theme["muted"]}" font-family="{FONT_SANS}" font-size="12.8">{esc(line)}</text>'
         for i, line in enumerate(desc_lines)
     )
 
     body = f"""
   <!-- Top Row: Index + Repo Name + Status Plaque -->
-  <rect x="22" y="21" width="24" height="19" rx="2.5" fill="{badge_bg}" stroke="{badge_fg}" stroke-opacity="0.4"/>
-  <text x="34" y="34" text-anchor="middle" fill="{badge_fg}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">{esc(index)}</text>
-  <text x="54" y="35.5" fill="{theme['text']}" font-family="{FONT_MONO}" font-size="15.2" font-weight="700">{esc(truncate_display(name, 26))}</text>
+  <rect x="22" y="20" width="26" height="20" rx="3" fill="{badge_bg}" stroke="{badge_fg}" stroke-opacity="0.58" stroke-width="1"/>
+  <text x="35" y="33.8" text-anchor="middle" fill="{badge_fg}" font-family="{FONT_MONO}" font-size="10.6" font-weight="700">{esc(index)}</text>
+  <text x="56" y="35.5" fill="{theme['text']}" font-family="{FONT_MONO}" font-size="15.5" font-weight="700">{esc(truncate_display(name, 25))}</text>
 
-  <rect x="{badge_x}" y="20" width="{badge_w}" height="20" rx="2.5" fill="{badge_bg}" stroke="{badge_fg}" stroke-opacity="0.42"/>
-  <text x="{badge_x + badge_w / 2:.1f}" y="33.5" text-anchor="middle" fill="{badge_fg}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="0.7">{esc(badge)}</text>
+  <rect x="{badge_x}" y="19.5" width="{badge_w}" height="21" rx="3" fill="{elev}" stroke="{badge_fg}" stroke-opacity="0.62" stroke-width="1"/>
+  <text x="{badge_x + badge_w / 2:.1f}" y="33.5" text-anchor="middle" fill="{badge_fg}" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" letter-spacing="0.75">{esc(badge)}</text>
 
   <!-- Description (2-line CJK safe wrap) -->
   {desc_svg}
 
   <!-- Bottom Meta Footer -->
-  <line x1="22" y1="116" x2="410" y2="116" stroke="{theme['border']}" stroke-width="1"/>
-  <circle cx="28" cy="136" r="4.5" fill="{lang_color}"/>
-  <text x="40" y="140" fill="{theme['text']}" font-family="{FONT_MONO}" font-size="11.8" font-weight="600">{esc(lang)}</text>
-  <text x="410" y="140" text-anchor="end" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="11.5">{esc(meta_right)}</text>
+  <line x1="22" y1="118" x2="410" y2="118" stroke="{theme['border']}" stroke-width="1.1"/>
+  <circle cx="29" cy="138" r="6.8" fill="{lang_color}" fill-opacity="0.18"/>
+  <circle cx="29" cy="138" r="4.4" fill="{lang_color}"/>
+  <text x="43" y="142" fill="{theme['text']}" font-family="{FONT_MONO}" font-size="12" font-weight="700">{esc(lang)}</text>
+  <text x="410" y="142" text-anchor="end" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="11.6" font-weight="600">{esc(meta_right)}</text>
 """
     return card_shell(
         width,
@@ -427,8 +444,11 @@ def render_stats_svg(
     theme_name: str,
     sync_date: str,
 ) -> str:
-    """Render GitHub Overview 2x2 Bento card (432x196)."""
-    width, height = 432, 196
+    """Render GitHub Overview 2x2 Bento card (432x200) with crisp elevated tiles."""
+    width, height = 432, 200
+    elev = theme.get("surface_elevated", theme["surface"])
+    highlight = theme.get("highlight", "rgba(255,255,255,0.22)")
+
     metrics = [
         ("Public Repos", str(data["public_repos"]), theme["accent"]),
         ("Total Stars", str(data["total_stars"]), theme["seal"]),
@@ -441,19 +461,20 @@ def render_stats_svg(
         col = idx % 2
         row = idx // 2
         tx = 22 + col * 198
-        ty = 62 + row * 60
+        ty = 64 + row * 61
         tiles.append(
-            f'<rect x="{tx}" y="{ty}" width="188" height="50" rx="3" fill="{theme["surface_2"]}" stroke="{theme["border"]}"/>'
-            f'<rect x="{tx}" y="{ty + 8}" width="3" height="34" rx="1.5" fill="{bar_color}"/>'
-            f'<text x="{tx + 14}" y="{ty + 21}" fill="{theme["muted"]}" font-family="{FONT_MONO}" font-size="10.2" letter-spacing="0.4">{esc(label)}</text>'
-            f'<text x="{tx + 14}" y="{ty + 41}" fill="{theme["text"]}" font-family="{FONT_MONO}" font-size="17" font-weight="700">{esc(val)}</text>'
+            f'<rect x="{tx}" y="{ty}" width="188" height="51" rx="3.8" fill="{elev}" stroke="{theme["border_strong"]}" stroke-width="1.05"/>'
+            f'<line x1="{tx + 4}" y1="{ty + 1.1}" x2="{tx + 184}" y2="{ty + 1.1}" stroke="{highlight}" stroke-width="0.8"/>'
+            f'<rect x="{tx + 1}" y="{ty + 8}" width="3.5" height="35" rx="1.6" fill="{bar_color}"/>'
+            f'<text x="{tx + 15}" y="{ty + 21}" fill="{theme["muted"]}" font-family="{FONT_MONO}" font-size="10.4" font-weight="600" letter-spacing="0.4">{esc(label)}</text>'
+            f'<text x="{tx + 15}" y="{ty + 42.5}" fill="{theme["text"]}" font-family="{FONT_MONO}" font-size="18" font-weight="700">{esc(val)}</text>'
         )
 
     body = f"""
-  <rect x="22" y="21" width="22" height="3" rx="1.5" fill="{theme['accent']}"/>
-  <text x="22" y="44" fill="{theme['text']}" font-family="{FONT_SERIF}" font-size="16" font-weight="700">GitHub 概览</text>
-  <text x="122" y="43.5" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="11.2">@{esc(data['username'])}</text>
-  <text x="410" y="43" text-anchor="end" fill="{theme['subtle']}" font-family="{FONT_MONO}" font-size="10" letter-spacing="0.6">SYNC {esc(sync_date)}</text>
+  <rect x="22" y="21" width="22" height="3.2" rx="1.5" fill="{theme['accent']}"/>
+  <text x="22" y="45" fill="{theme['text']}" font-family="{FONT_SERIF}" font-size="16.5" font-weight="700">GitHub 概览</text>
+  <text x="124" y="44.5" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="11.4" font-weight="600">@{esc(data['username'])}</text>
+  <text x="410" y="44" text-anchor="end" fill="{theme['subtle']}" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" letter-spacing="0.6">SYNC {esc(sync_date)}</text>
   {"".join(tiles)}
 """
     return card_shell(
@@ -467,14 +488,14 @@ def render_stats_svg(
 
 
 def render_langs_svg(data: dict[str, Any], theme: dict[str, Any], theme_name: str) -> str:
-    """Render Most Used Languages card (432x196) using harmonious Eastern-ink hues."""
-    width, height = 432, 196
+    """Render Most Used Languages card (432x200) using high-contrast Eastern hues."""
+    width, height = 432, 200
     langs = data["top_langs"] or [{"name": "Python", "pct": 100.0}]
     lang_colors = theme.get("lang_colors", {})
 
     bar_x = 22.0
     bar_w = 388.0
-    gap = 2.0
+    gap = 2.5
     shown = langs[:6]
     total_pct = sum(item["pct"] for item in shown) or 100.0
     avail_w = max(bar_w - gap * max(len(shown) - 1, 0), 40.0)
@@ -487,7 +508,7 @@ def render_langs_svg(data: dict[str, Any], theme: dict[str, Any], theme_name: st
             seg_w = max(bar_x + bar_w - cursor, 2.0)
         color = lang_colors.get(item["name"], theme["accent"] if idx % 2 == 0 else theme["seal"])
         segments.append(
-            f'<rect x="{cursor:.1f}" y="66" width="{seg_w:.1f}" height="9" rx="2" fill="{color}"/>'
+            f'<rect x="{cursor:.1f}" y="67" width="{seg_w:.1f}" height="10" rx="2.5" fill="{color}"/>'
         )
         cursor += seg_w + gap
 
@@ -496,20 +517,20 @@ def render_langs_svg(data: dict[str, Any], theme: dict[str, Any], theme_name: st
         col = idx % 2
         row = idx // 2
         lx = 22 + col * 198
-        ly = 104 + row * 28
+        ly = 107 + row * 29
         color = lang_colors.get(item["name"], theme["accent"] if idx % 2 == 0 else theme["seal"])
         legend.append(
-            f'<rect x="{lx}" y="{ly - 9}" width="8" height="8" rx="1.5" fill="{color}"/>'
-            f'<text x="{lx + 15}" y="{ly - 1}" fill="{theme["text"]}" font-family="{FONT_MONO}" font-size="11.8" font-weight="600">{esc(truncate_display(item["name"], 13))}</text>'
-            f'<text x="{lx + 186}" y="{ly - 1}" text-anchor="end" fill="{theme["muted"]}" font-family="{FONT_MONO}" font-size="11.5">{item["pct"]:.1f}%</text>'
-            f'<line x1="{lx}" y1="{ly + 7}" x2="{lx + 186}" y2="{ly + 7}" stroke="{theme["border"]}" stroke-width="0.7"/>'
+            f'<rect x="{lx}" y="{ly - 9.5}" width="9" height="9" rx="2" fill="{color}"/>'
+            f'<text x="{lx + 16}" y="{ly - 1}" fill="{theme["text"]}" font-family="{FONT_MONO}" font-size="12" font-weight="700">{esc(truncate_display(item["name"], 13))}</text>'
+            f'<text x="{lx + 186}" y="{ly - 1}" text-anchor="end" fill="{theme["muted"]}" font-family="{FONT_MONO}" font-size="11.6" font-weight="600">{item["pct"]:.1f}%</text>'
+            f'<line x1="{lx}" y1="{ly + 7.5}" x2="{lx + 186}" y2="{ly + 7.5}" stroke="{theme["border"]}" stroke-width="0.9"/>'
         )
 
     body = f"""
-  <rect x="22" y="21" width="22" height="3" rx="1.5" fill="{theme['seal']}"/>
-  <text x="22" y="44" fill="{theme['text']}" font-family="{FONT_SERIF}" font-size="16" font-weight="700">语言分布</text>
-  <text x="98" y="43.5" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="11">MOST USED LANGUAGES</text>
-  <rect x="22" y="66" width="388" height="9" rx="2" fill="{theme['track']}"/>
+  <rect x="22" y="21" width="22" height="3.2" rx="1.5" fill="{theme['seal']}"/>
+  <text x="22" y="45" fill="{theme['text']}" font-family="{FONT_SERIF}" font-size="16.5" font-weight="700">语言分布</text>
+  <text x="98" y="44.5" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="11.2" font-weight="600">MOST USED LANGUAGES</text>
+  <rect x="22" y="67" width="388" height="10" rx="2.5" fill="{theme['track']}" stroke="{theme['border']}" stroke-width="0.6"/>
   {"".join(segments)}
   {"".join(legend)}
 """
@@ -530,36 +551,96 @@ def render_footer_svg(
     repo_root: Path,
     sync_date: str,
 ) -> str:
-    """Render the bottom colophon footer SVG with crisp pixel chibi + Han seal (880x96)."""
-    width, height = 880, 96
+    """Render the bottom colophon footer SVG with animated half-body original pixel OC + Han seal (880x102)."""
+    width, height = 880, 102
     ft = cfg["footer"]
-    chibi_uri = encode_image_data_uri(repo_root / ft["chibi_path"])
+    action_bust = repo_root / "assets/embed/oc-chibi-action-bust.png"
+    threeq_bust = repo_root / "assets/embed/oc-chibi-threeq-bust.png"
+    chibi_action_uri = encode_image_data_uri(action_bust if action_bust.exists() else (repo_root / ft["chibi_path"]))
+    chibi_threeq_uri = encode_image_data_uri(threeq_bust) if threeq_bust.exists() else ""
     seal_uri = encode_image_data_uri(repo_root / theme["seal_image"])
+    elev = theme.get("surface_elevated", theme["surface"])
+    highlight = theme.get("highlight", "rgba(255,255,255,0.22)")
+    uid = f"footer_{theme_name}"
+    petal_col = "#F4B4BE" if theme_name == "dark" else "#DF7A89"
 
-    extra_defs = """
+    extra_defs = f"""
+    <clipPath id="chibiWin_{uid}">
+      <rect x="23" y="14" width="68" height="74" rx="4"/>
+    </clipPath>
     <style>
-      .pixel-art { image-rendering: pixelated; image-rendering: crisp-edges; }
+      @keyframes chibiBreathe_{uid} {{
+        0%, 100% {{ transform: translateY(0px) rotate(0deg); }}
+        50% {{ transform: translateY(-2.2px) rotate(-1.4deg); }}
+      }}
+      @keyframes poseAction_{uid} {{
+        0%, 54% {{ opacity: 1; }}
+        60%, 94% {{ opacity: 0; }}
+        100% {{ opacity: 1; }}
+      }}
+      @keyframes poseThreeQ_{uid} {{
+        0%, 54% {{ opacity: 0; }}
+        60%, 94% {{ opacity: 1; }}
+        100% {{ opacity: 0; }}
+      }}
+      @keyframes petalFallA_{uid} {{
+        0% {{ transform: translate(0px, -6px) rotate(0deg); opacity: 0; }}
+        18% {{ opacity: 0.85; }}
+        82% {{ opacity: 0.72; }}
+        100% {{ transform: translate(-18px, 68px) rotate(135deg); opacity: 0; }}
+      }}
+      @keyframes petalFallB_{uid} {{
+        0% {{ transform: translate(0px, -4px) rotate(20deg); opacity: 0; }}
+        22% {{ opacity: 0.78; }}
+        80% {{ opacity: 0.65; }}
+        100% {{ transform: translate(-14px, 62px) rotate(-110deg); opacity: 0; }}
+      }}
+      .chibi-rig-{uid} {{ transform-origin: 57px 88px; animation: chibiBreathe_{uid} 3.2s ease-in-out infinite; }}
+      .pose-act-{uid} {{ animation: poseAction_{uid} 8.4s ease-in-out infinite; }}
+      .pose-3q-{uid} {{ animation: poseThreeQ_{uid} 8.4s ease-in-out infinite; }}
+      .petal-a-{uid} {{ animation: petalFallA_{uid} 5.4s linear infinite; }}
+      .petal-b-{uid} {{ animation: petalFallB_{uid} 6.6s linear 2.4s infinite; }}
     </style>"""
 
+    threeq_layer = (
+        f'<image class="pose-3q-{uid}" href="{chibi_threeq_uri}" x="21" y="16" width="72" height="75" preserveAspectRatio="xMidYMax slice"/>'
+        if chibi_threeq_uri
+        else ""
+    )
+    action_cls = f' class="pose-act-{uid}"' if chibi_threeq_uri else ""
+
     body = f"""
-  <!-- Crisp pixel chibi mascot -->
-  <rect x="22" y="13" width="58" height="70" rx="3" fill="{theme['surface_2']}" stroke="{theme['border']}"/>
-  <image class="pixel-art" href="{chibi_uri}" x="28" y="16" width="46" height="64" preserveAspectRatio="xMidYMid meet"/>
+  <!-- Animated Half-Body Original Pixel OC Window -->
+  <rect x="22" y="13" width="70" height="76" rx="4.5" fill="{elev}" stroke="{theme['border_strong']}" stroke-width="1.15"/>
+  <line x1="25" y1="14.2" x2="89" y2="14.2" stroke="{highlight}" stroke-width="0.9"/>
+  <g clip-path="url(#chibiWin_{uid})">
+    <g class="chibi-rig-{uid}">
+      <image{action_cls} href="{chibi_action_uri}" x="21" y="16" width="72" height="75" preserveAspectRatio="xMidYMax slice"/>
+      {threeq_layer}
+    </g>
+    <!-- Delicate drifting sakura petals -->
+    <g class="petal-a-{uid}">
+      <ellipse cx="82" cy="18" rx="2.6" ry="1.5" fill="{petal_col}"/>
+    </g>
+    <g class="petal-b-{uid}">
+      <ellipse cx="64" cy="16" rx="2.1" ry="1.2" fill="{theme['seal']}" fill-opacity="0.72"/>
+    </g>
+  </g>
 
   <!-- Colophon copy -->
-  <text x="96" y="38" fill="{theme['text']}" font-family="{FONT_SERIF}" font-size="14.5" font-weight="700" letter-spacing="0.6">{esc(ft['line_zh'])}</text>
-  <text x="96" y="59" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="11" font-style="italic">{esc(ft['line_en'])}</text>
-  <text x="96" y="77" fill="{theme['subtle']}" font-family="{FONT_MONO}" font-size="9.8" letter-spacing="0.8">{esc(ft['code'])}  ·  SYNC {esc(sync_date)}</text>
+  <text x="110" y="40" fill="{theme['text']}" font-family="{FONT_SERIF}" font-size="15" font-weight="700" letter-spacing="0.7">{esc(ft['line_zh'])}</text>
+  <text x="110" y="62" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="11.2" font-style="italic">{esc(ft['line_en'])}</text>
+  <text x="110" y="81" fill="{theme['subtle']}" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="0.85">{esc(ft['code'])}  ·  SYNC {esc(sync_date)}</text>
 
   <!-- Right Han Seal -->
-  <line x1="792" y1="20" x2="792" y2="76" stroke="{theme['border']}" stroke-width="1"/>
-  <image href="{seal_uri}" x="808" y="24" width="48" height="48" opacity="0.90"/>
+  <line x1="790" y1="20" x2="790" y2="82" stroke="{theme['border']}" stroke-width="1.1"/>
+  <image href="{seal_uri}" x="807" y="26" width="50" height="50" opacity="0.94"/>
 """
     return card_shell(
         width,
         height,
         theme,
-        f"footer_{theme_name}",
+        uid,
         body,
         aria_label="Teahouse Colophon Footer",
         extra_defs=extra_defs,
@@ -584,9 +665,27 @@ def generate_all(
 
     token = os.getenv("GITHUB_TOKEN") or None
     data = fetch_profile_data(cfg, username, token, offline=offline)
+    calendar = fetch_contribution_calendar(username, token, today, offline=offline)
 
     out_dir.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
+
+    # Export live contribution calendar JSON for interactive web koi pond (zero hardcoding)
+    pond_json_payload = {
+        "username": username,
+        "sync_date": sync_date,
+        "title": cfg.get("koi_pond", {}).get("title", "锦鲤游墨池"),
+        "subtitle": cfg.get("koi_pond", {}).get("subtitle", "近一年笔耕热度 · 三鲤戏墨"),
+        "poetic_note": cfg.get("koi_pond", {}).get("poetic_note", "鱼戏青冥 · 笔耕不辍"),
+        "seal_chars": cfg.get("koi_pond", {}).get("seal_chars", "鱼乐"),
+        "calendar": calendar,
+    }
+    pond_json_text = json.dumps(pond_json_payload, ensure_ascii=False)
+    (out_dir / "koi-pond-data.json").write_text(pond_json_text, encoding="utf-8")
+    (out_dir / "koi-pond-data.js").write_text(
+        f"window.__KOI_POND_DATA__ = {pond_json_text};\n",
+        encoding="utf-8",
+    )
 
     def save(filename: str, content: str) -> None:
         target = out_dir / filename
@@ -624,14 +723,14 @@ def generate_all(
                 render_divider_svg(div["id"], div["zh"], div["en"], theme, theme_name),
             )
 
-        # 3. Teahouse About + Standee Scroll cards
+        # 3. Teahouse About + Moon-Gate Standee Scroll cards
         save(f"about-{theme_name}.svg", render_about_svg(cfg, theme, theme_name, daily_status))
         save(f"standee-{theme_name}.svg", render_standee_svg(cfg, theme, theme_name, repo_root))
 
         # 4. Toolbox matrix card
         save(f"toolbox-{theme_name}.svg", render_toolbox_svg(cfg, theme, theme_name))
 
-        # 5. Featured Projects: 2 Public live cards + 2 Local/Private Lab cards
+        # 5. Featured Projects: 3 Public live cards + 1 Local Lab card
         for idx, repo in enumerate(data["featured"], start=1):
             rname = repo["name"]
             meta = public_meta.get(rname.lower(), {})
@@ -673,9 +772,10 @@ def generate_all(
                 ),
             )
 
-        # 6. Stats & Languages cards
+        # 6. Stats & Languages cards + Creative Chinese Koi Contribution Pond
         save(f"stats-{theme_name}.svg", render_stats_svg(data, theme, theme_name, sync_date))
         save(f"langs-{theme_name}.svg", render_langs_svg(data, theme, theme_name))
+        save(f"koi-pond-{theme_name}.svg", render_koi_pond_svg(cfg, calendar, theme, theme_name, repo_root=repo_root))
 
         # 7. Colophon Footer card
         save(f"footer-{theme_name}.svg", render_footer_svg(cfg, theme, theme_name, repo_root, sync_date))

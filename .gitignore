@@ -4,3 +4,9 @@ profile-copy.md
 github-profile-*.png
 __pycache__/
 *.pyc
+
+# Keep high-resolution original artwork private (never push raw master art to public GitHub)
+assets/oc/
+assets/pond/
+assets/oc-standee.png
+assets/oc-chibi-pixel.png

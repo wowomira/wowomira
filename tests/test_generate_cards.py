@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for BanZhanCha GitHub Profile SVG generation and snake polishing."""
+"""Unit tests for BanZhanCha GitHub Profile SVG generation, Koi Pond, and legacy snake polish."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import generate_cards as gc  # noqa: E402
+import koi_pond as kp  # noqa: E402
 import polish_snake as ps  # noqa: E402
 import svg_theme as st  # noqa: E402
 
@@ -37,6 +38,20 @@ class TestProfileGenerator(unittest.TestCase):
         self.assertIn(s1, pool)
         self.assertNotEqual(s1, s2)
 
+    def test_koi_pond_offline_calendar_and_svg(self) -> None:
+        cfg = gc.load_config(REPO_ROOT / "config" / "profile.toml")
+        cal = kp.build_offline_contributions(dt.date(2026, 12, 26))
+        self.assertGreater(cal["total"], 0)
+        self.assertGreaterEqual(len(cal["weeks"]), 52)
+        for mode in ("light", "dark"):
+            svg = kp.render_koi_pond_svg(cfg, cal, cfg["themes"][mode], mode, repo_root=REPO_ROOT)
+            root = ET.fromstring(svg)
+            self.assertTrue(root.tag.endswith("svg"))
+            self.assertIn("animateMotion", svg)
+            self.assertIn("data:image/jpeg;base64,", svg)
+            self.assertIn("data:image/png;base64,", svg)
+            self.assertIn("锦鲤游墨池", svg)
+
     def test_generate_all_offline_valid_xml_and_size(self) -> None:
         config_path = REPO_ROOT / "config" / "profile.toml"
         with tempfile.TemporaryDirectory() as tmp:
@@ -45,10 +60,10 @@ class TestProfileGenerator(unittest.TestCase):
                 config_path,
                 out_dir,
                 offline=True,
-                today_override=dt.date(2026, 12, 13),
+                today_override=dt.date(2026, 12, 26),
             )
-            # 18 components * 2 themes = 36 SVGs
-            self.assertEqual(len(written), 36)
+            # 19 components (including koi-pond) * 2 themes = 38 SVGs
+            self.assertEqual(len(written), 38)
 
             light_files = sorted(p.name for p in written if p.name.endswith("-light.svg"))
             dark_files = sorted(p.name for p in written if p.name.endswith("-dark.svg"))
@@ -57,6 +72,8 @@ class TestProfileGenerator(unittest.TestCase):
                 [n.replace("-light.svg", "") for n in light_files],
                 [n.replace("-dark.svg", "") for n in dark_files],
             )
+            self.assertIn("koi-pond-light.svg", light_files)
+            self.assertIn("koi-pond-dark.svg", dark_files)
 
             for svg_path in written:
                 size = svg_path.stat().st_size

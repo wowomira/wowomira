@@ -1,8 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="208" height="28" viewBox="0 0 208 28" role="img" aria-label="MAIL: daiyijieroz@outlook.com">
-  <rect x="0.5" y="0.5" width="207" height="27" rx="3.5" fill="#141923" stroke="rgba(230,234,242,0.24)"/>
-  <path d="M 3.5,0.5 L 48,0.5 L 48,27.5 L 3.5,27.5 Q 0.5,27.5 0.5,24.5 L 0.5,3.5 Q 0.5,0.5 3.5,0.5 Z" fill="#5CA4D6"/>
-  <line x1="48" y1="4" x2="48" y2="24" stroke="rgba(230,234,242,0.12)" stroke-width="1"/>
-  <text x="24.0" y="17.8" text-anchor="middle" fill="#0D1017" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" letter-spacing="0.7">MAIL</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="214" height="29" viewBox="0 0 214 29" role="img" aria-label="MAIL: daiyijieroz@outlook.com">
+  <metadata>© wowomira (等我半盏茶) · Original Visual Assets · All Rights Reserved. Unauthorized copying, redistribution, or commercial use is prohibited.</metadata>
+  <style>
+    svg, text, tspan, image, g, rect, path { user-select: none; -webkit-user-select: none; -moz-user-select: none; -webkit-user-drag: none; pointer-events: none; }
+  </style>
+  <rect x="0.75" y="0.75" width="212.5" height="27.5" rx="4" fill="#1F2B3E" stroke="rgba(158,200,242,0.44)" stroke-width="1.15"/>
+  <path d="M 4,0.75 L 50,0.75 L 50,28.25 L 4,28.25 Q 0.75,28.25 0.75,25 L 0.75,4 Q 0.75,0.75 4,0.75 Z" fill="#63B2E8"/>
+  <line x1="51" y1="1.8" x2="210" y2="1.8" stroke="rgba(155,205,248,0.22)" stroke-width="0.9"/>
+  <line x1="50" y1="3" x2="50" y2="26" stroke="rgba(138,178,218,0.26)" stroke-width="1"/>
+  <text x="25.0" y="18.3" text-anchor="middle" fill="#0D1117" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10.2" font-weight="700" letter-spacing="0.75">MAIL</text>
   
-  <text x="58" y="18" fill="#E6EAF2" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="600">daiyijieroz@outlook.com</text>
+  <text x="61" y="18.5" fill="#EFF4FB" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="600">daiyijieroz@outlook.com</text>
 </svg>

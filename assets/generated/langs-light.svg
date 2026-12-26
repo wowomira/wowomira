@@ -1,28 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="432" height="196" viewBox="0 0 432 196" role="img" aria-label="Most Used Languages">
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="200" viewBox="0 0 432 200" role="img" aria-label="Most Used Languages">
+  <metadata>© wowomira (等我半盏茶) · Original Visual Assets · All Rights Reserved. Unauthorized copying, redistribution, or commercial use is prohibited.</metadata>
   <defs>
+    <style>svg, text, tspan, image, g, rect, path { user-select: none; -webkit-user-select: none; -moz-user-select: none; -webkit-user-drag: none; pointer-events: none; }</style>
     <linearGradient id="bg_langs_light" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FCFBF7"/>
-      <stop offset="100%" stop-color="#F6F2E8"/>
+      <stop offset="0%" stop-color="#F5F0E4"/>
+      <stop offset="100%" stop-color="#ECE4D2"/>
     </linearGradient>
+    <radialGradient id="ambient_langs_light" cx="92%" cy="6%" r="58%">
+      <stop offset="0%" stop-color="rgba(22,93,79,0.13)"/>
+      <stop offset="100%" stop-color="#F5F0E4" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="topBar_langs_light" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#1E6B5C" stop-opacity="0.92"/>
-      <stop offset="32%" stop-color="#D13B2B" stop-opacity="0.80"/>
-      <stop offset="78%" stop-color="#D13B2B" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#165D4F" stop-opacity="0.96"/>
+      <stop offset="36%" stop-color="#C83224" stop-opacity="0.86"/>
+      <stop offset="84%" stop-color="#C83224" stop-opacity="0"/>
     </linearGradient>
     <pattern id="grid_langs_light" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(30,107,92,0.055)" stroke-width="1"/>
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(22,93,79,0.065)" stroke-width="1"/>
     </pattern>
   </defs>
-  <rect x="0.5" y="0.5" width="431" height="195" rx="4" fill="url(#bg_langs_light)" stroke="rgba(28,30,29,0.14)"/>
-  <rect x="1" y="1" width="430" height="194" rx="3.5" fill="url(#grid_langs_light)"/>
-  <rect x="1" y="1" width="430" height="2.4" rx="1.2" fill="url(#topBar_langs_light)"/>
-  <g fill="none" stroke="rgba(142,49,40,0.30)" stroke-width="1.15" stroke-linecap="square"><path d="M 8,17.0 L 8,8 L 17.0,8"/><path d="M 415.0,8 L 424,8 L 424,17.0"/><path d="M 8,179.0 L 8,188 L 17.0,188"/><path d="M 415.0,188 L 424,188 L 424,179.0"/></g>
+  <!-- Tactile base shadow edge -->
+  <rect x="1" y="2" width="430" height="198" rx="5" fill="rgba(28,30,29,0.09)"/>
+  <!-- Primary card surface -->
+  <rect x="0.75" y="0.75" width="430.5" height="197.75" rx="5" fill="url(#bg_langs_light)" stroke="rgba(28,30,29,0.22)" stroke-width="1.2"/>
+  <!-- Subtle ambient corner glow -->
+  <rect x="1.5" y="1.5" width="429" height="196.25" rx="4.2" fill="url(#ambient_langs_light)"/>
+  <rect x="1.5" y="1.5" width="429" height="197" rx="4.5" fill="url(#grid_langs_light)"/>
+  <!-- Inner top specular highlight line for crisp elevation -->
+  <line x1="6" y1="2.2" x2="426" y2="2.2" stroke="rgba(255,255,255,0.88)" stroke-width="1"/>
+  <!-- Accent crest bar -->
+  <rect x="1.5" y="1.2" width="429" height="2.6" rx="1.3" fill="url(#topBar_langs_light)"/>
+  <g fill="none" stroke="rgba(150,46,36,0.38)" stroke-width="1.25" stroke-linecap="square"><path d="M 8.5,18.0 L 8.5,8.5 L 18.0,8.5"/><path d="M 414.0,8.5 L 423.5,8.5 L 423.5,18.0"/><path d="M 8.5,182.0 L 8.5,191.5 L 18.0,191.5"/><path d="M 414.0,191.5 L 423.5,191.5 L 423.5,182.0"/></g>
 
-  <rect x="22" y="21" width="22" height="3" rx="1.5" fill="#D13B2B"/>
-  <text x="22" y="44" fill="#1C1E1D" font-family="'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', Georgia, serif" font-size="16" font-weight="700">语言分布</text>
-  <text x="98" y="43.5" fill="#666864" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11">MOST USED LANGUAGES</text>
-  <rect x="22" y="66" width="388" height="9" rx="2" fill="#E4DFD2"/>
-  <rect x="22.0" y="66" width="259.4" height="9" rx="2" fill="#1E6B5C"/><rect x="283.4" y="66" width="92.1" height="9" rx="2" fill="#3B7A8C"/><rect x="377.4" y="66" width="28.6" height="9" rx="2" fill="#2D6A9F"/><rect x="408.1" y="66" width="2.0" height="9" rx="2" fill="#2E7D6F"/>
-  <rect x="22" y="95" width="8" height="8" rx="1.5" fill="#1E6B5C"/><text x="37" y="103" fill="#1C1E1D" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600">Python</text><text x="208" y="103" text-anchor="end" fill="#666864" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.5">67.9%</text><line x1="22" y1="111" x2="208" y2="111" stroke="rgba(28,30,29,0.14)" stroke-width="0.7"/><rect x="220" y="95" width="8" height="8" rx="1.5" fill="#3B7A8C"/><text x="235" y="103" fill="#1C1E1D" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600">PowerShell</text><text x="406" y="103" text-anchor="end" fill="#666864" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.5">24.1%</text><line x1="220" y1="111" x2="406" y2="111" stroke="rgba(28,30,29,0.14)" stroke-width="0.7"/><rect x="22" y="123" width="8" height="8" rx="1.5" fill="#2D6A9F"/><text x="37" y="131" fill="#1C1E1D" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600">TypeScript</text><text x="208" y="131" text-anchor="end" fill="#666864" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.5">7.5%</text><line x1="22" y1="139" x2="208" y2="139" stroke="rgba(28,30,29,0.14)" stroke-width="0.7"/><rect x="220" y="123" width="8" height="8" rx="1.5" fill="#2E7D6F"/><text x="235" y="131" fill="#1C1E1D" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600">CSS</text><text x="406" y="131" text-anchor="end" fill="#666864" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.5">0.5%</text><line x1="220" y1="139" x2="406" y2="139" stroke="rgba(28,30,29,0.14)" stroke-width="0.7"/>
+  <rect x="22" y="21" width="22" height="3.2" rx="1.5" fill="#C83224"/>
+  <text x="22" y="45" fill="#151817" font-family="'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', Georgia, serif" font-size="16.5" font-weight="700">语言分布</text>
+  <text x="98" y="44.5" fill="#484D4A" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.2" font-weight="600">MOST USED LANGUAGES</text>
+  <rect x="22" y="67" width="388" height="10" rx="2.5" fill="#D9D0BC" stroke="rgba(28,30,29,0.22)" stroke-width="0.6"/>
+  <rect x="22.0" y="67" width="258.4" height="10" rx="2.5" fill="#165D4F"/><rect x="282.9" y="67" width="91.7" height="10" rx="2.5" fill="#2F6C7F"/><rect x="377.1" y="67" width="28.5" height="10" rx="2.5" fill="#245E91"/><rect x="408.1" y="67" width="2.0" height="10" rx="2.5" fill="#257063"/>
+  <rect x="22" y="97.5" width="9" height="9" rx="2" fill="#165D4F"/><text x="38" y="106" fill="#151817" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="12" font-weight="700">Python</text><text x="208" y="106" text-anchor="end" fill="#484D4A" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600">67.9%</text><line x1="22" y1="114.5" x2="208" y2="114.5" stroke="rgba(28,30,29,0.22)" stroke-width="0.9"/><rect x="220" y="97.5" width="9" height="9" rx="2" fill="#2F6C7F"/><text x="236" y="106" fill="#151817" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="12" font-weight="700">PowerShell</text><text x="406" y="106" text-anchor="end" fill="#484D4A" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600">24.1%</text><line x1="220" y1="114.5" x2="406" y2="114.5" stroke="rgba(28,30,29,0.22)" stroke-width="0.9"/><rect x="22" y="126.5" width="9" height="9" rx="2" fill="#245E91"/><text x="38" y="135" fill="#151817" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="12" font-weight="700">TypeScript</text><text x="208" y="135" text-anchor="end" fill="#484D4A" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600">7.5%</text><line x1="22" y1="143.5" x2="208" y2="143.5" stroke="rgba(28,30,29,0.22)" stroke-width="0.9"/><rect x="220" y="126.5" width="9" height="9" rx="2" fill="#257063"/><text x="236" y="135" fill="#151817" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="12" font-weight="700">CSS</text><text x="406" y="135" text-anchor="end" fill="#484D4A" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600">0.5%</text><line x1="220" y1="143.5" x2="406" y2="143.5" stroke="rgba(28,30,29,0.22)" stroke-width="0.9"/>
 
 </svg>

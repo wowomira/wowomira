@@ -1,38 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="432" height="160" viewBox="0 0 432 160" role="img" aria-label="Project wowomira.github.io">
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="164" viewBox="0 0 432 164" role="img" aria-label="Project wowomira.github.io">
+  <metadata>© wowomira (等我半盏茶) · Original Visual Assets · All Rights Reserved. Unauthorized copying, redistribution, or commercial use is prohibited.</metadata>
   <defs>
+    <style>svg, text, tspan, image, g, rect, path { user-select: none; -webkit-user-select: none; -moz-user-select: none; -webkit-user-drag: none; pointer-events: none; }</style>
     <linearGradient id="bg_proj_wowomira.github.io_light" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FCFBF7"/>
-      <stop offset="100%" stop-color="#F6F2E8"/>
+      <stop offset="0%" stop-color="#F5F0E4"/>
+      <stop offset="100%" stop-color="#ECE4D2"/>
     </linearGradient>
+    <radialGradient id="ambient_proj_wowomira.github.io_light" cx="92%" cy="6%" r="58%">
+      <stop offset="0%" stop-color="rgba(22,93,79,0.13)"/>
+      <stop offset="100%" stop-color="#F5F0E4" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="topBar_proj_wowomira.github.io_light" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#1E6B5C" stop-opacity="0.92"/>
-      <stop offset="32%" stop-color="#D13B2B" stop-opacity="0.80"/>
-      <stop offset="78%" stop-color="#D13B2B" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#165D4F" stop-opacity="0.96"/>
+      <stop offset="36%" stop-color="#C83224" stop-opacity="0.86"/>
+      <stop offset="84%" stop-color="#C83224" stop-opacity="0"/>
     </linearGradient>
     <pattern id="grid_proj_wowomira.github.io_light" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(30,107,92,0.055)" stroke-width="1"/>
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(22,93,79,0.065)" stroke-width="1"/>
     </pattern>
   </defs>
-  <rect x="0.5" y="0.5" width="431" height="159" rx="4" fill="url(#bg_proj_wowomira.github.io_light)" stroke="rgba(28,30,29,0.14)"/>
-  <rect x="1" y="1" width="430" height="158" rx="3.5" fill="url(#grid_proj_wowomira.github.io_light)"/>
-  <rect x="1" y="1" width="430" height="2.4" rx="1.2" fill="url(#topBar_proj_wowomira.github.io_light)"/>
-  <g fill="none" stroke="rgba(142,49,40,0.30)" stroke-width="1.15" stroke-linecap="square"><path d="M 8,17.0 L 8,8 L 17.0,8"/><path d="M 415.0,8 L 424,8 L 424,17.0"/><path d="M 8,143.0 L 8,152 L 17.0,152"/><path d="M 415.0,152 L 424,152 L 424,143.0"/></g>
+  <!-- Tactile base shadow edge -->
+  <rect x="1" y="2" width="430" height="162" rx="5" fill="rgba(28,30,29,0.09)"/>
+  <!-- Primary card surface -->
+  <rect x="0.75" y="0.75" width="430.5" height="161.75" rx="5" fill="url(#bg_proj_wowomira.github.io_light)" stroke="rgba(28,30,29,0.22)" stroke-width="1.2"/>
+  <!-- Subtle ambient corner glow -->
+  <rect x="1.5" y="1.5" width="429" height="160.25" rx="4.2" fill="url(#ambient_proj_wowomira.github.io_light)"/>
+  <rect x="1.5" y="1.5" width="429" height="161" rx="4.5" fill="url(#grid_proj_wowomira.github.io_light)"/>
+  <!-- Inner top specular highlight line for crisp elevation -->
+  <line x1="6" y1="2.2" x2="426" y2="2.2" stroke="rgba(255,255,255,0.88)" stroke-width="1"/>
+  <!-- Accent crest bar -->
+  <rect x="1.5" y="1.2" width="429" height="2.6" rx="1.3" fill="url(#topBar_proj_wowomira.github.io_light)"/>
+  <g fill="none" stroke="rgba(150,46,36,0.38)" stroke-width="1.25" stroke-linecap="square"><path d="M 8.5,18.0 L 8.5,8.5 L 18.0,8.5"/><path d="M 414.0,8.5 L 423.5,8.5 L 423.5,18.0"/><path d="M 8.5,146.0 L 8.5,155.5 L 18.0,155.5"/><path d="M 414.0,155.5 L 423.5,155.5 L 423.5,146.0"/></g>
 
   <!-- Top Row: Index + Repo Name + Status Plaque -->
-  <rect x="22" y="21" width="24" height="19" rx="2.5" fill="#E4EFEA" stroke="#1E6B5C" stroke-opacity="0.4"/>
-  <text x="34" y="34" text-anchor="middle" fill="#1E6B5C" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="700">03</text>
-  <text x="54" y="35.5" fill="#1C1E1D" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="15.2" font-weight="700">wowomira.github.io</text>
+  <rect x="22" y="20" width="26" height="20" rx="3" fill="#D7EAE3" stroke="#165D4F" stroke-opacity="0.58" stroke-width="1"/>
+  <text x="35" y="33.8" text-anchor="middle" fill="#165D4F" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10.6" font-weight="700">03</text>
+  <text x="56" y="35.5" fill="#151817" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="15.5" font-weight="700">wowomira.github.io</text>
 
-  <rect x="348" y="20" width="62" height="20" rx="2.5" fill="#E4EFEA" stroke="#1E6B5C" stroke-opacity="0.42"/>
-  <text x="379.0" y="33.5" text-anchor="middle" fill="#1E6B5C" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700" letter-spacing="0.7">PUBLIC</text>
+  <rect x="346" y="19.5" width="64" height="21" rx="3" fill="#FFFDF9" stroke="#165D4F" stroke-opacity="0.62" stroke-width="1"/>
+  <text x="378.0" y="33.5" text-anchor="middle" fill="#165D4F" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="9.8" font-weight="700" letter-spacing="0.75">PUBLIC</text>
 
   <!-- Description (2-line CJK safe wrap) -->
-  <text x="22" y="73" fill="#666864" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="12.6">个人数字客厅与片段笔记站 · Fragments, notes, and</text><text x="22" y="93" fill="#666864" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="12.6">unfinished things.</text>
+  <text x="22" y="74.0" fill="#484D4A" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="12.8">个人数字客厅与片段笔记站 · Fragments, notes, and</text><text x="22" y="94.5" fill="#484D4A" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="12.8">unfinished things.</text>
 
   <!-- Bottom Meta Footer -->
-  <line x1="22" y1="116" x2="410" y2="116" stroke="rgba(28,30,29,0.14)" stroke-width="1"/>
-  <circle cx="28" cy="136" r="4.5" fill="#1E6B5C"/>
-  <text x="40" y="140" fill="#1C1E1D" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600">Code</text>
-  <text x="410" y="140" text-anchor="end" fill="#666864" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.5">★ 0   ⑂ 0   ↗</text>
+  <line x1="22" y1="118" x2="410" y2="118" stroke="rgba(28,30,29,0.22)" stroke-width="1.1"/>
+  <circle cx="29" cy="138" r="6.8" fill="#165D4F" fill-opacity="0.18"/>
+  <circle cx="29" cy="138" r="4.4" fill="#165D4F"/>
+  <text x="43" y="142" fill="#151817" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="12" font-weight="700">Code</text>
+  <text x="410" y="142" text-anchor="end" fill="#484D4A" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600">★ 0   ⑂ 0   ↗</text>
 
 </svg>

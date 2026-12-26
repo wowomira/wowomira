@@ -1,42 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="556" height="348" viewBox="0 0 556 348" role="img" aria-label="Teahouse Profile">
+<svg xmlns="http://www.w3.org/2000/svg" width="556" height="356" viewBox="0 0 556 356" role="img" aria-label="Teahouse Profile">
+  <metadata>© wowomira (等我半盏茶) · Original Visual Assets · All Rights Reserved. Unauthorized copying, redistribution, or commercial use is prohibited.</metadata>
   <defs>
+    <style>svg, text, tspan, image, g, rect, path { user-select: none; -webkit-user-select: none; -moz-user-select: none; -webkit-user-drag: none; pointer-events: none; }</style>
     <linearGradient id="bg_about_light" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FCFBF7"/>
-      <stop offset="100%" stop-color="#F6F2E8"/>
+      <stop offset="0%" stop-color="#F5F0E4"/>
+      <stop offset="100%" stop-color="#ECE4D2"/>
     </linearGradient>
+    <radialGradient id="ambient_about_light" cx="92%" cy="6%" r="58%">
+      <stop offset="0%" stop-color="rgba(22,93,79,0.13)"/>
+      <stop offset="100%" stop-color="#F5F0E4" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="topBar_about_light" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#1E6B5C" stop-opacity="0.92"/>
-      <stop offset="32%" stop-color="#D13B2B" stop-opacity="0.80"/>
-      <stop offset="78%" stop-color="#D13B2B" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#165D4F" stop-opacity="0.96"/>
+      <stop offset="36%" stop-color="#C83224" stop-opacity="0.86"/>
+      <stop offset="84%" stop-color="#C83224" stop-opacity="0"/>
     </linearGradient>
     <pattern id="grid_about_light" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(30,107,92,0.055)" stroke-width="1"/>
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(22,93,79,0.065)" stroke-width="1"/>
     </pattern>
   </defs>
-  <rect x="0.5" y="0.5" width="555" height="347" rx="4" fill="url(#bg_about_light)" stroke="rgba(28,30,29,0.14)"/>
-  <rect x="1" y="1" width="554" height="346" rx="3.5" fill="url(#grid_about_light)"/>
-  <rect x="1" y="1" width="554" height="2.4" rx="1.2" fill="url(#topBar_about_light)"/>
-  <g fill="none" stroke="rgba(142,49,40,0.30)" stroke-width="1.15" stroke-linecap="square"><path d="M 8,17.0 L 8,8 L 17.0,8"/><path d="M 539.0,8 L 548,8 L 548,17.0"/><path d="M 8,331.0 L 8,340 L 17.0,340"/><path d="M 539.0,340 L 548,340 L 548,331.0"/></g>
+  <!-- Tactile base shadow edge -->
+  <rect x="1" y="2" width="554" height="354" rx="5" fill="rgba(28,30,29,0.09)"/>
+  <!-- Primary card surface -->
+  <rect x="0.75" y="0.75" width="554.5" height="353.75" rx="5" fill="url(#bg_about_light)" stroke="rgba(28,30,29,0.22)" stroke-width="1.2"/>
+  <!-- Subtle ambient corner glow -->
+  <rect x="1.5" y="1.5" width="553" height="352.25" rx="4.2" fill="url(#ambient_about_light)"/>
+  <rect x="1.5" y="1.5" width="553" height="353" rx="4.5" fill="url(#grid_about_light)"/>
+  <!-- Inner top specular highlight line for crisp elevation -->
+  <line x1="6" y1="2.2" x2="550" y2="2.2" stroke="rgba(255,255,255,0.88)" stroke-width="1"/>
+  <!-- Accent crest bar -->
+  <rect x="1.5" y="1.2" width="553" height="2.6" rx="1.3" fill="url(#topBar_about_light)"/>
+  <g fill="none" stroke="rgba(150,46,36,0.38)" stroke-width="1.25" stroke-linecap="square"><path d="M 8.5,18.0 L 8.5,8.5 L 18.0,8.5"/><path d="M 538.0,8.5 L 547.5,8.5 L 547.5,18.0"/><path d="M 8.5,338.0 L 8.5,347.5 L 18.0,347.5"/><path d="M 538.0,347.5 L 547.5,347.5 L 547.5,338.0"/></g>
 
   <!-- Header -->
-  <text x="24" y="30" fill="#666864" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10.5" letter-spacing="1.1">NO.01 // TEAHOUSE PROFILE</text>
-  <rect x="404" y="16" width="128" height="20" rx="2.5" fill="#F7E6E3" stroke="#D13B2B" stroke-opacity="0.45"/>
-  <text x="468.0" y="29.5" text-anchor="middle" fill="#D13B2B" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="600">听风写字 · Writing</text>
+  <text x="24" y="30" fill="#616660" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10.6" font-weight="600" letter-spacing="1.1">NO.01 // TEAHOUSE PROFILE</text>
+  <rect x="408" y="15.5" width="124" height="21" rx="3.5" fill="#FFFDF9" stroke="#C83224" stroke-opacity="0.65" stroke-width="1.1"/>
+  <rect x="409" y="16.5" width="3.2" height="19" rx="1.2" fill="#C83224"/>
+  <text x="472.0" y="29.8" text-anchor="middle" fill="#C83224" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="10.4" font-weight="700">巡检脚本 · Online</text>
 
-  <text x="24" y="57" fill="#1C1E1D" font-family="'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', Georgia, serif" font-size="20" font-weight="700" letter-spacing="0.8">等我半盏茶 · Wowo Mira</text>
-  <text x="24" y="80" fill="#666864" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="12.5">偏爱极简实用与东方机能美学的独立折腾者，把日常繁琐的流程做成顺手</text><text x="24" y="99" fill="#666864" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="12.5">的小工具。</text>
+  <text x="24" y="57" fill="#151817" font-family="'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', Georgia, serif" font-size="20.5" font-weight="700" letter-spacing="0.9">等我半盏茶 · Wowo Mira</text>
+  <text x="24" y="80" fill="#484D4A" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="12.6">偏爱极简实用与东方机能美学的独立折腾者，把日常繁琐的流程做成顺手</text><text x="24" y="99" fill="#484D4A" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="12.6">的小工具。</text>
 
-  <!-- Subtle rule -->
-  <line x1="24" y1="112" x2="532" y2="112" stroke="rgba(28,30,29,0.14)" stroke-width="1"/>
-  <rect x="24" y="110.5" width="38" height="3" rx="1.5" fill="#1E6B5C"/>
+  <!-- Crisp structural divider -->
+  <line x1="24" y1="113" x2="532" y2="113" stroke="rgba(28,30,29,0.22)" stroke-width="1.1"/>
+  <rect x="24" y="111.5" width="42" height="3.2" rx="1.5" fill="#165D4F"/>
 
   <!-- 3 Focus Pillars -->
-  <rect x="24" y="124" width="24" height="17" rx="2.5" fill="#E4EFEA" stroke="#1E6B5C" stroke-opacity="0.35"/><text x="36" y="136" text-anchor="middle" fill="#1E6B5C" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700">01</text><text x="58" y="137" fill="#1C1E1D" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="700">Python &amp; AI 工程</text><text x="58" y="156" fill="#666864" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="11.8">做桌面小工具、自动化脚本与个人知识流，追求顺手且长期自运转。</text><rect x="24" y="170" width="24" height="17" rx="2.5" fill="#F7E6E3" stroke="#D13B2B" stroke-opacity="0.35"/><text x="36" y="182" text-anchor="middle" fill="#D13B2B" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700">02</text><text x="58" y="183" fill="#1C1E1D" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="700">网络与安全实操</text><text x="58" y="202" fill="#666864" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="11.8">打磨内网测绘、排障巡检与安全运维基本功，从真实排错里攒经验。</text><rect x="24" y="216" width="24" height="17" rx="2.5" fill="#E4EFEA" stroke="#1E6B5C" stroke-opacity="0.35"/><text x="36" y="228" text-anchor="middle" fill="#1E6B5C" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700">03</text><text x="58" y="229" fill="#1C1E1D" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="700">东方美学 &amp; 英语口语</text><text x="58" y="248" fill="#666864" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="11.8">折腾素绢青冥 UI 与像素看板宠，同时保持每日口语输出练表达。</text>
+  <rect x="24" y="125" width="26" height="19" rx="3" fill="#D7EAE3" stroke="#165D4F" stroke-opacity="0.58" stroke-width="1"/><text x="37" y="138.5" text-anchor="middle" fill="#165D4F" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10.2" font-weight="700">01</text><text x="60" y="139" fill="#151817" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700">Python &amp; AI 工程</text><text x="60" y="158" fill="#484D4A" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="12">做桌面小工具、自动化脚本与个人知识流，追求顺手且长期自运转。</text><rect x="24" y="171" width="26" height="19" rx="3" fill="#F7DFDC" stroke="#C83224" stroke-opacity="0.58" stroke-width="1"/><text x="37" y="184.5" text-anchor="middle" fill="#C83224" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10.2" font-weight="700">02</text><text x="60" y="185" fill="#151817" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700">网络与安全实操</text><text x="60" y="204" fill="#484D4A" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="12">打磨内网测绘、排障巡检与安全运维基本功，从真实排错里攒经验。</text><rect x="24" y="217" width="26" height="19" rx="3" fill="#D7EAE3" stroke="#165D4F" stroke-opacity="0.58" stroke-width="1"/><text x="37" y="230.5" text-anchor="middle" fill="#165D4F" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10.2" font-weight="700">03</text><text x="60" y="231" fill="#151817" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700">东方美学 &amp; 英语口语</text><text x="60" y="250" fill="#484D4A" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="12">折腾素绢青冥 UI 与像素看板宠，同时保持每日口语输出练表达。</text>
 
-  <!-- Quote Plaque -->
-  <rect x="24" y="274" width="508" height="54" rx="3.5" fill="#EAE5D8" stroke="rgba(28,30,29,0.14)"/>
-  <rect x="24" y="274" width="3.5" height="54" rx="1.5" fill="#D13B2B"/>
-  <text x="40" y="296" fill="#1C1E1D" font-family="'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', Georgia, serif" font-size="13" font-weight="700" letter-spacing="0.6">「偷得浮生半盏茶，手边工具皆自造。」</text>
-  <text x="40" y="316" fill="#666864" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10.6" font-style="italic">Simple is better than complex. Spoken is better than silent.</text>
+  <!-- Recessed Quote Plaque with elevated edge -->
+  <rect x="24" y="278" width="508" height="56" rx="4" fill="#E4DBC7" stroke="rgba(28,30,29,0.38)" stroke-width="1"/>
+  <line x1="28" y1="279.2" x2="528" y2="279.2" stroke="rgba(255,255,255,0.88)" stroke-width="0.7" opacity="0.5"/>
+  <rect x="24" y="278" width="4" height="56" rx="1.8" fill="#C83224"/>
+  <text x="41" y="301" fill="#151817" font-family="'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', Georgia, serif" font-size="13.4" font-weight="700" letter-spacing="0.7">「偷得浮生半盏茶，手边工具皆自造。」</text>
+  <text x="41" y="321" fill="#484D4A" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10.8" font-style="italic">Simple is better than complex. Spoken is better than silent.</text>
 
 </svg>

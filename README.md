@@ -1,11 +1,13 @@
 <div align="center">
 
 <!-- 0. 顶部画卷：等我半盏茶双主题宽幅 Banner -->
+<a href="https://wowomira.github.io/wowomira/preview/">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
   <img alt="等我半盏茶 Hero Banner" src="./assets/banner-light.svg" width="100%" />
 </picture>
+</a>
 
 <br/>
 
@@ -124,7 +126,7 @@
   </tr>
 </table>
 
-<!-- 4. 卷四 · 笔耕录（实时统计双卡 + 双主题朱砂/鎏金贪吃蛇） -->
+<!-- 4. 卷四 · 笔耕录（实时统计双卡 + 中式动态锦鲤游墨池） -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/divider-04-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/generated/divider-04-light.svg" />
@@ -150,11 +152,13 @@
   </tr>
 </table>
 
+<a href="https://wowomira.github.io/wowomira/preview/">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wowomira/wowomira/output/github-contribution-grid-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wowomira/wowomira/output/github-contribution-grid-snake.svg" />
-  <img alt="Contribution Snake" src="https://raw.githubusercontent.com/wowomira/wowomira/output/github-contribution-grid-snake.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/koi-pond-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/koi-pond-light.svg" />
+  <img alt="锦鲤游墨池 · Contribution Pond" src="./assets/generated/koi-pond-light.svg" width="100%" />
 </picture>
+</a>
 
 <!-- 5. 卷尾 · 落款尾标（像素小人 + 汉印 + 自动同步印记） -->
 <picture>
@@ -165,36 +169,6 @@
 
 </div>
 
-<br/>
-
-<!-- 6. 折叠彩蛋 · 茶室猫窝（零干扰收纳全套三花看板宠日常动图） -->
-<details>
-<summary align="center">🍵 <b>茶室猫窝 · 三花看板宠日常图鉴</b>（点开摸猫）</summary>
-<br/>
-<div align="center">
-<table>
-  <tr>
-    <td align="center" width="20%">
-      <img src="./assets/pet/wave.gif" width="96" alt="迎客招手" /><br/>
-      <sub><b>迎客</b> · 刚泡好茶</sub>
-    </td>
-    <td align="center" width="20%">
-      <img src="./assets/pet/sit.gif" width="96" alt="乖巧监工" /><br/>
-      <sub><b>监工</b> · 盯着写代码</sub>
-    </td>
-    <td align="center" width="20%">
-      <img src="./assets/pet/play.gif" width="96" alt="扑蝶玩耍" /><br/>
-      <sub><b>摸鱼</b> · 课间撒个欢</sub>
-    </td>
-    <td align="center" width="20%">
-      <img src="./assets/pet/sniff.gif" width="96" alt="嗅茶查Bug" /><br/>
-      <sub><b>排障</b> · 嗅出异常包</sub>
-    </td>
-    <td align="center" width="20%">
-      <img src="./assets/pet/nap.gif" width="96" alt="茶暖打盹" /><br/>
-      <sub><b>蓄力</b> · 离线充电中</sub>
-    </td>
-  </tr>
-</table>
-</div>
-</details>
+<p align="center">
+  <sub>© wowomira · 等我半盏茶 — 页面内原创立绘、水墨荷塘与定制视觉组件均受版权保护，未经授权禁止转载、提取或商用。</sub>
+</p>

@@ -1,12 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="213" height="28" viewBox="0 0 213 28" role="img" aria-label="TEAHOUSE: 听风写字 · Writing">
+<svg xmlns="http://www.w3.org/2000/svg" width="208" height="29" viewBox="0 0 208 29" role="img" aria-label="TEAHOUSE: 巡检脚本 · Online">
+  <metadata>© wowomira (等我半盏茶) · Original Visual Assets · All Rights Reserved. Unauthorized copying, redistribution, or commercial use is prohibited.</metadata>
   <style>
+    svg, text, tspan, image, g, rect, path { user-select: none; -webkit-user-select: none; -moz-user-select: none; -webkit-user-drag: none; pointer-events: none; }
     @keyframes teaPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
     .tea-dot { animation: teaPulse 2.6s ease-in-out infinite; }
   </style>
-  <rect x="0.5" y="0.5" width="212" height="27" rx="3.5" fill="#FCFBF7" stroke="rgba(28,30,29,0.26)"/>
-  <path d="M 3.5,0.5 L 70,0.5 L 70,27.5 L 3.5,27.5 Q 0.5,27.5 0.5,24.5 L 0.5,3.5 Q 0.5,0.5 3.5,0.5 Z" fill="#EAE5D8"/>
-  <line x1="70" y1="4" x2="70" y2="24" stroke="rgba(28,30,29,0.14)" stroke-width="1"/>
-  <text x="35.0" y="17.8" text-anchor="middle" fill="#1C1E1D" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" letter-spacing="0.7">TEAHOUSE</text>
-  <circle class="tea-dot" cx="81" cy="14" r="3.2" fill="#1E6B5C"/><circle cx="81" cy="14" r="5.5" fill="#1E6B5C" fill-opacity="0.16"/>
-  <text x="91" y="18" fill="#1C1E1D" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="600">听风写字 · Writing</text>
+  <rect x="0.75" y="0.75" width="206.5" height="27.5" rx="4" fill="#FFFDF9" stroke="rgba(28,30,29,0.38)" stroke-width="1.15"/>
+  <path d="M 4,0.75 L 70,0.75 L 70,28.25 L 4,28.25 Q 0.75,28.25 0.75,25 L 0.75,4 Q 0.75,0.75 4,0.75 Z" fill="#E4DBC7"/>
+  <line x1="71" y1="1.8" x2="204" y2="1.8" stroke="rgba(255,255,255,0.88)" stroke-width="0.9"/>
+  <line x1="70" y1="3" x2="70" y2="26" stroke="rgba(28,30,29,0.22)" stroke-width="1"/>
+  <text x="35.0" y="18.3" text-anchor="middle" fill="#151817" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10.2" font-weight="700" letter-spacing="0.75">TEAHOUSE</text>
+  <circle class="tea-dot" cx="81.5" cy="14.5" r="3.4" fill="#165D4F"/><circle cx="81.5" cy="14.5" r="6" fill="#165D4F" fill-opacity="0.22"/>
+  <text x="92" y="18.5" fill="#151817" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="11.2" font-weight="600">巡检脚本 · Online</text>
 </svg>
