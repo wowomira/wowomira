@@ -170,16 +170,17 @@ def render_about_svg(
     theme_name: str,
     daily_status: str,
 ) -> str:
-    """Render the left Bento Teahouse Profile card (556x356) with strong contrast."""
+    """Render the fused full-width Teahouse Profile + Desk Artifacts Bento card (880x364)."""
     about = cfg["about"]
-    width, height = 556, 356
+    tb = cfg["toolbox"]
+    width, height = 880, 364
     well = theme.get("surface_well", theme["surface_2"])
     elev = theme.get("surface_elevated", theme["surface"])
     highlight = theme.get("highlight", "rgba(255,255,255,0.22)")
 
-    sub_lines = wrap_cjk_lines(about["subtitle"], max_width=64, max_lines=2)
+    sub_lines = wrap_cjk_lines(about["subtitle"], max_width=56, max_lines=2)
     sub_svg = "".join(
-        f'<text x="24" y="{80 + i * 19}" fill="{theme["muted"]}" font-family="{FONT_SANS}" font-size="12.6">{esc(line)}</text>'
+        f'<text x="24" y="{80 + i * 19}" fill="{theme["muted"]}" font-family="{FONT_SANS}" font-size="12.4">{esc(line)}</text>'
         for i, line in enumerate(sub_lines)
     )
 
@@ -191,43 +192,86 @@ def render_about_svg(
         pill_fg = theme["seal"] if is_seal else theme["accent"]
         desc_lines = wrap_cjk_lines(item["desc"], max_width=62, max_lines=2)
         desc_rendered = "".join(
-            f'<text x="60" y="{y_cursor + 20 + li * 16}" fill="{theme["muted"]}" font-family="{FONT_SANS}" font-size="12">{esc(dl)}</text>'
+            f'<text x="60" y="{y_cursor + 20 + li * 16}" fill="{theme["muted"]}" font-family="{FONT_SANS}" font-size="11.6">{esc(dl)}</text>'
             for li, dl in enumerate(desc_lines)
         )
         items_svg.append(
             f'<rect x="24" y="{y_cursor - 13}" width="26" height="19" rx="3" fill="{pill_bg}" stroke="{pill_fg}" stroke-opacity="0.58" stroke-width="1"/>'
             f'<text x="37" y="{y_cursor + 0.5}" text-anchor="middle" fill="{pill_fg}" font-family="{FONT_MONO}" font-size="10.2" font-weight="700">{esc(item["index"])}</text>'
-            f'<text x="60" y="{y_cursor + 1}" fill="{theme["text"]}" font-family="{FONT_SANS}" font-size="13.5" font-weight="700">{esc(item["title"])}</text>'
+            f'<text x="60" y="{y_cursor + 1}" fill="{theme["text"]}" font-family="{FONT_SANS}" font-size="13.4" font-weight="700">{esc(item["title"])}</text>'
             f"{desc_rendered}"
         )
-        y_cursor += 46 if len(desc_lines) == 1 else 56
+        y_cursor += 46 if len(desc_lines) == 1 else 52
 
-    status_w = max(124, int(display_width(daily_status) * 6.6 + 24))
+    # Right column: fused Desk Artifacts (3 compact stacked wells)
+    status_w = max(122, int(display_width(daily_status) * 6.4 + 22))
     status_x = width - 24 - status_w
 
-    body = f"""
-  <!-- Header -->
-  <text x="24" y="30" fill="{theme['subtle']}" font-family="{FONT_MONO}" font-size="10.6" font-weight="600" letter-spacing="1.1">{esc(about['code'])}</text>
-  <rect x="{status_x}" y="15.5" width="{status_w}" height="21" rx="3.5" fill="{elev}" stroke="{theme['seal']}" stroke-opacity="0.65" stroke-width="1.1"/>
-  <rect x="{status_x + 1}" y="16.5" width="3.2" height="19" rx="1.2" fill="{theme['seal']}"/>
-  <text x="{status_x + status_w / 2 + 2:.1f}" y="29.8" text-anchor="middle" fill="{theme['seal']}" font-family="{FONT_SANS}" font-size="10.4" font-weight="700">{esc(daily_status)}</text>
+    right_x = 544
+    right_w = 312
+    wells_svg: list[str] = []
+    for gidx, grp in enumerate(tb["groups"][:3]):
+        wy = 58 + gidx * 97
+        wh = 89
+        is_seal = grp.get("accent_role") == "seal"
+        dot_color = theme["seal"] if is_seal else theme["accent"]
+        pills: list[str] = []
+        for pidx, label in enumerate(grp["items"][:6]):
+            pcol = pidx % 3
+            prow = pidx // 3
+            pw = 94
+            px = right_x + 9 + pcol * (pw + 6)
+            py = wy + 30 + prow * 27
+            lbl_disp = truncate_display(label, 14.5)
+            lbl_fs = 8.4 if len(lbl_disp) > 12 else 9.4
+            pills.append(
+                f'<rect x="{px}" y="{py}" width="{pw}" height="22" rx="3.2" fill="{elev}" stroke="{theme["border_strong"]}" stroke-width="0.95"/>'
+                f'<line x1="{px + 3}" y1="{py + 1.0}" x2="{px + pw - 3}" y2="{py + 1.0}" stroke="{highlight}" stroke-width="0.7"/>'
+                f'<rect x="{px + 6}" y="{py + 8.5}" width="4.2" height="4.2" rx="0.9" fill="{dot_color}" transform="rotate(45 {px + 8.1} {py + 10.6})"/>'
+                f'<text x="{px + 14.5}" y="{py + 14.4}" fill="{theme["text"]}" font-family="{FONT_MONO}" font-size="{lbl_fs}" font-weight="600">{esc(lbl_disp)}</text>'
+            )
+        wells_svg.append(
+            f'<rect x="{right_x}" y="{wy}" width="{right_w}" height="{wh}" rx="4" fill="{well}" stroke="{theme["border"]}" stroke-width="1.05"/>'
+            f'<rect x="{right_x + 10}" y="{wy + 11.5}" width="14" height="2.8" rx="1.2" fill="{dot_color}"/>'
+            f'<text x="{right_x + 30}" y="{wy + 16.5}" fill="{theme["text"]}" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" letter-spacing="0.8">{esc(grp["index"])} / {esc(grp["name"])}</text>'
+            f'<line x1="{right_x + 10}" y1="{wy + 23.5}" x2="{right_x + right_w - 10}" y2="{wy + 23.5}" stroke="{theme["border"]}" stroke-width="0.9"/>'
+            f'{"".join(pills)}'
+        )
 
+    body = f"""
+  <!-- Left Column: Teahouse Profile -->
+  <text x="24" y="30" fill="{theme['subtle']}" font-family="{FONT_MONO}" font-size="10.4" font-weight="600" letter-spacing="1.1">{esc(about['code'])}</text>
   <text x="24" y="57" fill="{theme['text']}" font-family="{FONT_SERIF}" font-size="20.5" font-weight="700" letter-spacing="0.9">{esc(about['title'])}</text>
   {sub_svg}
 
   <!-- Crisp structural divider -->
-  <line x1="24" y1="113" x2="532" y2="113" stroke="{theme['border']}" stroke-width="1.1"/>
-  <rect x="24" y="111.5" width="42" height="3.2" rx="1.5" fill="{theme['accent']}"/>
+  <line x1="24" y1="114" x2="508" y2="114" stroke="{theme['border']}" stroke-width="1.1"/>
+  <rect x="24" y="112.5" width="42" height="3.2" rx="1.5" fill="{theme['accent']}"/>
 
   <!-- 3 Focus Pillars -->
   {"".join(items_svg)}
 
-  <!-- Recessed Quote Plaque with elevated edge -->
-  <rect x="24" y="278" width="508" height="56" rx="4" fill="{well}" stroke="{theme['border_strong']}" stroke-width="1"/>
-  <line x1="28" y1="279.2" x2="528" y2="279.2" stroke="{highlight}" stroke-width="0.7" opacity="0.5"/>
-  <rect x="24" y="278" width="4" height="56" rx="1.8" fill="{theme['seal']}"/>
-  <text x="41" y="301" fill="{theme['text']}" font-family="{FONT_SERIF}" font-size="13.4" font-weight="700" letter-spacing="0.7">{esc(about['quote_zh'])}</text>
-  <text x="41" y="321" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10.8" font-style="italic">{esc(about['quote_en'])}</text>
+  <!-- Recessed Quote Plaque -->
+  <rect x="24" y="286" width="484" height="56" rx="4" fill="{well}" stroke="{theme['border_strong']}" stroke-width="1"/>
+  <line x1="28" y1="287.2" x2="504" y2="287.2" stroke="{highlight}" stroke-width="0.7" opacity="0.5"/>
+  <rect x="24" y="286" width="4" height="56" rx="1.8" fill="{theme['seal']}"/>
+  <text x="40" y="309" fill="{theme['text']}" font-family="{FONT_SERIF}" font-size="13.2" font-weight="700" letter-spacing="0.7">{esc(about['quote_zh'])}</text>
+  <text x="40" y="329" fill="{theme['muted']}" font-family="{FONT_MONO}" font-size="10.4" font-style="italic">{esc(about['quote_en'])}</text>
+
+  <!-- Center Vertical Hairline Divider -->
+  <line x1="526" y1="22" x2="526" y2="342" stroke="{theme['border']}" stroke-width="1.1"/>
+  <rect x="523.8" y="19.8" width="4.4" height="4.4" rx="0.8" fill="{theme['accent']}" transform="rotate(45 526 22)"/>
+  <rect x="523.8" y="339.8" width="4.4" height="4.4" rx="0.8" fill="{theme['seal']}" transform="rotate(45 526 342)"/>
+
+  <!-- Right Column: Desk Artifacts Matrix -->
+  <rect x="{right_x}" y="23.5" width="16" height="3" rx="1.4" fill="{theme['accent']}"/>
+  <text x="{right_x + 23}" y="29.5" fill="{theme['text']}" font-family="{FONT_SERIF}" font-size="14.5" font-weight="700" letter-spacing="0.8">{esc(tb['title'])}</text>
+  <rect x="{status_x}" y="15" width="{status_w}" height="21" rx="3.5" fill="{elev}" stroke="{theme['seal']}" stroke-opacity="0.65" stroke-width="1.05"/>
+  <rect x="{status_x + 1}" y="16" width="3.2" height="19" rx="1.2" fill="{theme['seal']}"/>
+  <text x="{status_x + status_w / 2 + 2:.1f}" y="29.2" text-anchor="middle" fill="{theme['seal']}" font-family="{FONT_SANS}" font-size="10.2" font-weight="700">{esc(daily_status)}</text>
+  <line x1="{right_x}" y1="46" x2="856" y2="46" stroke="{theme['border']}" stroke-width="1.05"/>
+
+  {"".join(wells_svg)}
 """
     return card_shell(
         width,
@@ -235,7 +279,7 @@ def render_about_svg(
         theme,
         f"about_{theme_name}",
         body,
-        aria_label="Teahouse Profile",
+        aria_label="Teahouse Profile & Desk Artifacts",
     )
 
 
