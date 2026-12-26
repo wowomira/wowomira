@@ -18,15 +18,10 @@
 <!-- 1. 锦鲤游墨池（前置至顶部视觉区，与底部原生绿格子错开呼应） -->
 <a name="banzhancha-koi"><img alt="锦鲤游墨池 · Contribution Pond" src="https://wowomira.github.io/wowomira/assets/generated/koi-pond-light.svg?v=2" width="100%" /></a>
 
-<!-- 2. 个人站点入口门帖（VPS 部署完成后把 name="banzhancha-portal" 改为 href="https://你的新域名" 即可开启跳转） -->
-<a name="banzhancha-portal"><img alt="等我半盏茶 · 独立茶室" src="https://wowomira.github.io/wowomira/assets/generated/portal-light.svg" width="100%" /></a>
+<!-- 2. 独立茶室门帖与精选案头器物（VPS 部署完成后把 name="banzhancha-portal" 改为 href="https://你的新域名" 即可开启跳转） -->
+<a name="banzhancha-portal"><img alt="等我半盏茶 · 独立茶室与案头器物" src="https://wowomira.github.io/wowomira/assets/generated/portal-light.svg?v=2" width="100%" /></a>
 
-<!-- 3. 卷一 · 茶室名帖与器物（主人档案 + 案头器物融合大卡，已撤除立绘） -->
-<a name="banzhancha-div1"><img alt="卷一 · 茶室名帖与器物" src="https://wowomira.github.io/wowomira/assets/generated/divider-01-light.svg?v=2" width="100%" /></a>
-
-<a name="banzhancha-about"><img alt="Teahouse Profile & Desk Artifacts" src="https://wowomira.github.io/wowomira/assets/generated/about-light.svg?v=2" width="100%" /></a>
-
-<!-- 4. 卷尾 · 落款尾标（半身像素小人 + 汉印 + 自动同步印记） -->
+<!-- 3. 卷尾 · 落款尾标（半身像素小人 + 汉印 + 自动同步印记） -->
 <a name="banzhancha-footer"><img alt="Teahouse Colophon Footer" src="https://wowomira.github.io/wowomira/assets/generated/footer-light.svg" width="100%" /></a>
 
 </div>

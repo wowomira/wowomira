@@ -599,11 +599,16 @@ def render_portal_svg(
     theme: dict[str, Any],
     theme_name: str,
 ) -> str:
-    """Render the full-width 880x106 Oriental Moon-Gate Personal Site Portal plaque."""
-    width, height = 880, 106
+    """Render the fused 880x176 Oriental Moon-Gate Personal Site Portal + Desk Artifacts plaque."""
+    width, height = 880, 176
     uid = f"portal_{theme_name}"
     links = cfg.get("links", {})
     pt = cfg.get("portal", {})
+    about = cfg.get("about", {})
+    tb = cfg.get("toolbox", {})
+    well = theme.get("surface_well", theme["surface_2"])
+    elev = theme.get("surface_elevated", theme["surface"])
+    highlight = theme.get("highlight", "rgba(255,255,255,0.22)")
 
     site_url = str(links.get("site_url", "")).strip()
     is_live = bool(site_url)
@@ -619,7 +624,7 @@ def render_portal_svg(
     )
     code = str(pt.get("code", "GATE // PERSONAL TEAHOUSE"))
     title = str(pt.get("title", "等我半盏茶 · 独立茶室"))
-    subtitle = str(pt.get("subtitle", "笔记、器物志与独立数字客厅"))
+    quote_zh = str(about.get("quote_zh", "「偷得浮生半盏茶，手边工具皆自造。」"))
     seal_chars = str(pt.get("seal_chars", "茶室"))
 
     dot_color = theme["accent"] if is_live else theme["seal"]
@@ -629,10 +634,36 @@ def render_portal_svg(
 
     pill_w = max(78, int(round(display_width(status_text) * 6.8 + 26)))
     plaque_x = 516
-    plaque_w = 342
+    plaque_w = 340
     pill_x = plaque_x + plaque_w - pill_w - 10
     domain_max_w = pill_x - (plaque_x + 32) - 10
     domain_disp = truncate_display(domain_text, max(14, int(domain_max_w / 6.6)))
+
+    # Pick concise core artifacts from toolbox groups (3 per group = 9 crisp chips in 1 balanced row)
+    groups = tb.get("groups", [])
+    curated: list[tuple[str, bool]] = []
+    for grp in groups[:3]:
+        is_seal_grp = grp.get("accent_role") == "seal"
+        for item in grp.get("items", [])[:3]:
+            curated.append((str(item), is_seal_grp))
+
+    chips_svg: list[str] = []
+    chip_x = 112.0
+    chip_y = 126.0
+    chip_h = 26.0
+    chip_gap = 7.0
+    for label, is_seal_grp in curated:
+        cw = max(56.0, round(display_width(label) * 6.4 + 24.0, 1))
+        if chip_x + cw > 856.0:
+            break
+        c_dot = theme["seal"] if is_seal_grp else theme["accent"]
+        chips_svg.append(
+            f'<rect x="{chip_x:.1f}" y="{chip_y:.1f}" width="{cw:.1f}" height="{chip_h:.1f}" rx="3.8" fill="{elev}" stroke="{theme["border_strong"]}" stroke-width="0.95"/>'
+            f'<line x1="{chip_x + 3:.1f}" y1="{chip_y + 1.1:.1f}" x2="{chip_x + cw - 3:.1f}" y2="{chip_y + 1.1:.1f}" stroke="{highlight}" stroke-width="0.75"/>'
+            f'<rect x="{chip_x + 7.5:.1f}" y="{chip_y + 10.5:.1f}" width="4.6" height="4.6" rx="0.9" fill="{c_dot}" transform="rotate(45 {chip_x + 9.8:.1f} {chip_y + 12.8:.1f})"/>'
+            f'<text x="{chip_x + 17.5:.1f}" y="{chip_y + 16.8:.1f}" fill="{theme["text"]}" font-family="{FONT_MONO}" font-size="10.2" font-weight="600">{esc(label)}</text>'
+        )
+        chip_x += cw + chip_gap
 
     extra_defs = f"""
     <radialGradient id="gateGlow_{uid}" cx="50%" cy="50%" r="50%">
@@ -641,7 +672,7 @@ def render_portal_svg(
       <stop offset="100%" stop-color="{theme['accent']}" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="plaqueBg_{uid}" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{theme['surface_elevated']}"/>
+      <stop offset="0%" stop-color="{elev}"/>
       <stop offset="100%" stop-color="{theme['surface']}"/>
     </linearGradient>
     <style>
@@ -665,30 +696,27 @@ def render_portal_svg(
 """
 
     body = f"""
-  <!-- Subtle Chinese window-lattice hairline backdrop -->
+  <!-- Top half: Moon-Gate Personal Site Portal -->
   <g stroke="{theme['frame_soft']}" stroke-width="0.7" opacity="0.26" fill="none">
-    <line x1="496" y1="16" x2="496" y2="90"/>
+    <line x1="496" y1="16" x2="496" y2="92"/>
     <path d="M 490 22 L 496 16 L 502 22"/>
-    <path d="M 490 84 L 496 90 L 502 84"/>
-    <rect x="20" y="13" width="840" height="80" rx="4" stroke-dasharray="2 6" opacity="0.35"/>
+    <path d="M 490 86 L 496 92 L 502 86"/>
   </g>
 
   <!-- Left Moon-Gate & Teahouse Pavilion Emblem -->
-  <g transform="translate(58, 53)">
+  <g transform="translate(58, 54)">
     <circle cx="0" cy="0" r="34" fill="url(#gateGlow_{uid})" class="gate-glow-{uid}"/>
     <circle cx="0" cy="0" r="28" fill="{theme['moon_bg']}" stroke="{theme['moon_stroke']}" stroke-width="1.35"/>
     <circle cx="0" cy="0" r="23.5" fill="none" stroke="{theme['accent_line']}" stroke-width="0.85" stroke-dasharray="3 2.5"/>
-    <!-- Minimalist Song-Dynasty eave + moon arch -->
     <path d="M -15 -3 Q 0 -13 15 -3" fill="none" stroke="{theme['text']}" stroke-width="1.7" stroke-linecap="round"/>
     <path d="M -12 0 L 12 0" stroke="{theme['seal']}" stroke-width="1.2" stroke-linecap="round"/>
     <path d="M -9 1 L -9 13 M 9 1 L 9 13" stroke="{theme['text']}" stroke-width="1.4" stroke-linecap="round"/>
     <path d="M -5 13 A 5 5 0 0 1 5 13" fill="{theme['seal_soft']}" stroke="{theme['seal']}" stroke-width="1.1"/>
     <line x1="-13" y1="13.5" x2="13" y2="13.5" stroke="{theme['accent']}" stroke-width="1.3" stroke-linecap="round"/>
-    <!-- Hanging tiny lantern dot -->
     <circle cx="0" cy="-6.5" r="2" fill="{theme['seal']}" class="gate-glow-{uid}"/>
   </g>
 
-  <!-- Center-Left Title & Poetic Subtitle -->
+  <!-- Center-Left Title & Signature Quote -->
   <text x="104" y="31" fill="{theme['accent']}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="1.4">{esc(code)}</text>
   <text x="104" y="57" fill="{theme['text']}" font-family="{FONT_SERIF}" font-size="18.5" font-weight="700" letter-spacing="1.2">{esc(title)}</text>
 
@@ -697,21 +725,27 @@ def render_portal_svg(
   <rect x="316" y="42" width="34" height="16" rx="2" fill="none" stroke="{theme['seal_fg']}" stroke-width="0.7" opacity="0.65"/>
   <text x="333" y="54" text-anchor="middle" fill="{theme['seal_fg']}" font-family="{FONT_SERIF}" font-size="10.5" font-weight="700" letter-spacing="1.2">{esc(seal_chars)}</text>
 
-  <text x="104" y="80" fill="{theme['muted']}" font-family="{FONT_SANS}" font-size="12" letter-spacing="0.4">{esc(subtitle)}</text>
+  <text x="104" y="81" fill="{theme['muted']}" font-family="{FONT_SERIF}" font-size="12.2" letter-spacing="0.6">{esc(quote_zh)}</text>
 
   <!-- Right-Side Elevated Domain Nameplate & Gate Pill -->
   <g>
-    <rect x="{plaque_x}" y="27" width="{plaque_w}" height="52" rx="6" fill="url(#plaqueBg_{uid})" stroke="{theme['border_strong']}" stroke-width="1.15"/>
-    <line x1="{plaque_x + 8}" y1="28.3" x2="{plaque_x + plaque_w - 8}" y2="28.3" stroke="{theme['highlight']}" stroke-width="1"/>
-    <!-- Breathing status dot -->
-    <circle cx="{plaque_x + 20}" cy="53" r="4.2" fill="{dot_color}" class="gate-dot-{uid}"/>
-    <circle cx="{plaque_x + 20}" cy="53" r="7.2" fill="{dot_color}" opacity="0.16"/>
-    <!-- Domain / VPS status text -->
-    <text x="{plaque_x + 34}" y="57.5" fill="{theme['text']}" font-family="{FONT_MONO}" font-size="12.2" font-weight="600" letter-spacing="0.3">{esc(domain_disp)}</text>
-    <!-- Right action / status seal pill -->
-    <rect x="{pill_x}" y="38" width="{pill_w}" height="30" rx="4.5" fill="{pill_fill}" stroke="{pill_stroke}" stroke-width="1"/>
-    <text x="{pill_x + pill_w / 2:.1f}" y="57" text-anchor="middle" fill="{pill_text}" font-family="{FONT_SANS}" font-size="11.5" font-weight="700" letter-spacing="0.6">{esc(status_text)}</text>
+    <rect x="{plaque_x}" y="28" width="{plaque_w}" height="52" rx="6" fill="url(#plaqueBg_{uid})" stroke="{theme['border_strong']}" stroke-width="1.15"/>
+    <line x1="{plaque_x + 8}" y1="29.3" x2="{plaque_x + plaque_w - 8}" y2="29.3" stroke="{highlight}" stroke-width="1"/>
+    <circle cx="{plaque_x + 20}" cy="54" r="4.2" fill="{dot_color}" class="gate-dot-{uid}"/>
+    <circle cx="{plaque_x + 20}" cy="54" r="7.2" fill="{dot_color}" opacity="0.16"/>
+    <text x="{plaque_x + 34}" y="58.5" fill="{theme['text']}" font-family="{FONT_MONO}" font-size="12.2" font-weight="600" letter-spacing="0.3">{esc(domain_disp)}</text>
+    <rect x="{pill_x}" y="39" width="{pill_w}" height="30" rx="4.5" fill="{pill_fill}" stroke="{pill_stroke}" stroke-width="1"/>
+    <text x="{pill_x + pill_w / 2:.1f}" y="58" text-anchor="middle" fill="{pill_text}" font-family="{FONT_SANS}" font-size="11.5" font-weight="700" letter-spacing="0.6">{esc(status_text)}</text>
   </g>
+
+  <!-- Crisp Divider & Recessed Curated Artifacts Strip -->
+  <line x1="24" y1="106" x2="856" y2="106" stroke="{theme['border']}" stroke-width="1.05"/>
+  <rect x="24" y="104.5" width="38" height="3" rx="1.4" fill="{theme['accent']}"/>
+
+  <rect x="24" y="118" width="832" height="42" rx="4.5" fill="{well}" stroke="{theme['border']}" stroke-width="1"/>
+  <rect x="34" y="137.5" width="12" height="2.8" rx="1.2" fill="{theme['seal']}"/>
+  <text x="52" y="143" fill="{theme['text']}" font-family="{FONT_SERIF}" font-size="12.2" font-weight="700" letter-spacing="0.8">{esc(tb.get('title', '案头器物'))}</text>
+  {"".join(chips_svg)}
 """
     return card_shell(
         width,
@@ -719,7 +753,7 @@ def render_portal_svg(
         theme,
         uid,
         body,
-        aria_label="Personal Site Portal",
+        aria_label="Personal Site Portal & Desk Artifacts",
         extra_defs=extra_defs,
     )
 
