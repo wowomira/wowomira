@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="308" height="356" viewBox="0 0 308 356" role="img" aria-label="OC Standee Scroll">
-  <metadata>© wowomira (等我半盏茶) · Original Visual Assets · All Rights Reserved. Unauthorized copying, redistribution, or commercial use is prohibited.</metadata>
+  <metadata>© yuan su (等我半盏茶) · Original Visual Assets · All Rights Reserved. Unauthorized copying, redistribution, or commercial use is prohibited.</metadata>
   <defs>
     <style>svg, text, tspan, image, g, rect, path { user-select: none; -webkit-user-select: none; -moz-user-select: none; -webkit-user-drag: none; pointer-events: none; }</style>
     <linearGradient id="bg_standee_dark" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -31,7 +31,7 @@
       <rect x="14" y="14" width="280" height="302" rx="2.5"/>
     </clipPath>
     <pattern id="wmStandee_dark" width="156" height="88" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
-      <text x="8" y="34" fill="#EFF4FB" fill-opacity="0.068" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="9" font-weight="600" letter-spacing="1.1">© wowomira · 等我半盏茶</text>
+      <text x="8" y="34" fill="#EFF4FB" fill-opacity="0.068" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="9" font-weight="600" letter-spacing="1.1">© yuan su · 等我半盏茶</text>
       <text x="64" y="78" fill="#EFF4FB" fill-opacity="0.055" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="8.5" letter-spacing="1.0">ORIGINAL OC</text>
     </pattern>
   </defs>
@@ -72,12 +72,12 @@
     <!-- Subtle diagonal anti-theft veil watermark -->
     <rect x="14" y="14" width="280" height="302" fill="url(#wmStandee_dark)"/>
     <!-- Subtle integrated ownership watermark -->
-    <text x="284" y="309" text-anchor="end" fill="#A8B7CE" fill-opacity="0.34" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="8.2" letter-spacing="0.7">© wowomira</text>
+    <text x="284" y="309" text-anchor="end" fill="#A8B7CE" fill-opacity="0.34" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="8.2" letter-spacing="0.7">© yuan su</text>
   </g>
 
   <!-- Bottom technical plaque -->
   <line x1="22" y1="316" x2="286" y2="316" stroke="rgba(138,178,218,0.26)" stroke-width="1.1"/>
   <text x="24" y="332" fill="#A8B7CE" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="9.9" font-weight="600" letter-spacing="0.9">ARCHIVE // OC-01</text>
-  <text x="284" y="332" text-anchor="end" fill="#E7BE74" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="9.9" font-weight="700" letter-spacing="0.8">MIRA · STANDING</text>
+  <text x="284" y="332" text-anchor="end" fill="#E7BE74" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="9.9" font-weight="700" letter-spacing="0.8">YUAN SU · STANDING</text>
 
 </svg>

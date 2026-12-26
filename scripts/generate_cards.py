@@ -56,7 +56,7 @@ def github_get(path: str, token: str | None) -> Any:
     url = f"{API_BASE}{path}"
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "wowomira-banzhancha-profile-builder",
+        "User-Agent": "yuansu-banzhancha-profile-builder",
     }
     if token:
         headers["Authorization"] = f"Bearer {token}"
@@ -292,6 +292,7 @@ def render_standee_svg(
     """Render the right Bento Oriental Moon-Gate Scroll Standee card (308x356)."""
     width, height = 308, 356
     st = cfg["standee"]
+    owner_mark = str(cfg.get("meta", {}).get("handle", "yuan su"))
     standee_uri = encode_image_data_uri(repo_root / st["image_path"])
     seal_uri = encode_image_data_uri(repo_root / theme["seal_image"])
     moon_bg = theme.get("moon_bg", theme["surface_elevated"])
@@ -318,7 +319,7 @@ def render_standee_svg(
       <rect x="14" y="14" width="280" height="302" rx="2.5"/>
     </clipPath>
     <pattern id="wmStandee_{theme_name}" width="156" height="88" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
-      <text x="8" y="34" fill="{theme['text']}" fill-opacity="{0.055 if theme_name == 'light' else 0.068}" font-family="{FONT_MONO}" font-size="9" font-weight="600" letter-spacing="1.1">© wowomira · 等我半盏茶</text>
+      <text x="8" y="34" fill="{theme['text']}" fill-opacity="{0.055 if theme_name == 'light' else 0.068}" font-family="{FONT_MONO}" font-size="9" font-weight="600" letter-spacing="1.1">© {esc(owner_mark)} · 等我半盏茶</text>
       <text x="64" y="78" fill="{theme['text']}" fill-opacity="{0.045 if theme_name == 'light' else 0.055}" font-family="{FONT_MONO}" font-size="8.5" letter-spacing="1.0">ORIGINAL OC</text>
     </pattern>"""
 
@@ -349,7 +350,7 @@ def render_standee_svg(
     <!-- Subtle diagonal anti-theft veil watermark -->
     <rect x="14" y="14" width="280" height="302" fill="url(#wmStandee_{theme_name})"/>
     <!-- Subtle integrated ownership watermark -->
-    <text x="284" y="309" text-anchor="end" fill="{theme['muted']}" fill-opacity="0.34" font-family="{FONT_MONO}" font-size="8.2" letter-spacing="0.7">© wowomira</text>
+    <text x="284" y="309" text-anchor="end" fill="{theme['muted']}" fill-opacity="0.34" font-family="{FONT_MONO}" font-size="8.2" letter-spacing="0.7">© {esc(owner_mark)}</text>
   </g>
 
   <!-- Bottom technical plaque -->
@@ -887,6 +888,7 @@ def generate_all(
     # Export live contribution calendar JSON for interactive web koi pond (zero hardcoding)
     pond_json_payload = {
         "username": username,
+        "owner": str(cfg.get("meta", {}).get("handle", "yuan su")),
         "sync_date": sync_date,
         "title": cfg.get("koi_pond", {}).get("title", "锦鲤游墨池"),
         "subtitle": cfg.get("koi_pond", {}).get("subtitle", "近一年笔耕热度 · 三鲤戏墨"),

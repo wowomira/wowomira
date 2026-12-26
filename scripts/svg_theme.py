@@ -19,7 +19,7 @@ PROTECT_CSS = (
     "-webkit-user-drag: none; pointer-events: none; }"
 )
 COPYRIGHT_META = (
-    "<metadata>© wowomira (等我半盏茶) · Original Visual Assets · "
+    "<metadata>© yuan su (等我半盏茶) · Original Visual Assets · "
     "All Rights Reserved. Unauthorized copying, redistribution, or commercial use is prohibited.</metadata>"
 )
 

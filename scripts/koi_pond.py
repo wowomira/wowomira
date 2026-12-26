@@ -128,7 +128,7 @@ def fetch_contributions_graphql(username: str, token: str) -> dict[str, Any]:
         headers={
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
-            "User-Agent": "wowomira-banzhancha-profile-builder",
+            "User-Agent": "yuansu-banzhancha-profile-builder",
         },
         method="POST",
     )
@@ -155,7 +155,7 @@ def fetch_contributions_html(username: str) -> dict[str, Any]:
     url = f"https://github.com/users/{username}/contributions"
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "wowomira-banzhancha-profile-builder"},
+        headers={"User-Agent": "yuansu-banzhancha-profile-builder"},
     )
     with urllib.request.urlopen(req, timeout=15) as resp:
         body = resp.read().decode("utf-8", errors="ignore")
@@ -218,6 +218,7 @@ def render_koi_pond_svg(
     width, height = 880, 250
     uid = f"koi_{theme_name}"
     kp = cfg.get("koi_pond", {})
+    owner_mark = str(cfg.get("meta", {}).get("handle", "yuan su"))
     title = kp.get("title", "锦鲤游墨池")
     subtitle = kp.get("subtitle", "近一年笔耕热度 · 双鲤巡游")
     poetic_note = kp.get("poetic_note", "鱼戏青冥 · 笔耕不辍")
@@ -483,7 +484,7 @@ def render_koi_pond_svg(
     <mask id="koiM3_{uid}" maskUnits="userSpaceOnUse" x="0" y="0" width="168" height="69"><rect x="0" y="0" width="168" height="69" fill="url(#gM3_{uid})"/></mask>
     <mask id="koiM4_{uid}" maskUnits="userSpaceOnUse" x="0" y="0" width="168" height="69"><rect x="0" y="0" width="168" height="69" fill="url(#gM4_{uid})"/></mask>
     <pattern id="wmPond_{uid}" width="216" height="84" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
-      <text x="12" y="32" fill="{theme['text']}" fill-opacity="{0.052 if theme_name == 'light' else 0.065}" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="1.2">© wowomira · 等我半盏茶</text>
+      <text x="12" y="32" fill="{theme['text']}" fill-opacity="{0.052 if theme_name == 'light' else 0.065}" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="1.2">© {esc(owner_mark)} · 等我半盏茶</text>
     </pattern>
     <style>
       @keyframes inkRipple {{
@@ -542,7 +543,7 @@ def render_koi_pond_svg(
     <!-- Subtle diagonal anti-theft veil watermark inside pond -->
     <rect x="{pond_x}" y="{pond_y}" width="{pond_w}" height="{pond_h}" fill="url(#wmPond_{uid})"/>
     <!-- Subtle integrated ownership watermark inside pond -->
-    <text x="{pond_x + pond_w - 10}" y="{pond_y + pond_h - 7}" text-anchor="end" fill="{theme['muted']}" fill-opacity="0.38" font-family="{FONT_MONO}" font-size="8.2" letter-spacing="0.7">© wowomira · 等我半盏茶</text>
+    <text x="{pond_x + pond_w - 10}" y="{pond_y + pond_h - 7}" text-anchor="end" fill="{theme['muted']}" fill-opacity="0.38" font-family="{FONT_MONO}" font-size="8.2" letter-spacing="0.7">© {esc(owner_mark)} · 等我半盏茶</text>
   </g>
   <!-- Crisp pond frame border & inner specular -->
   <rect x="{pond_x}" y="{pond_y}" width="{pond_w}" height="{pond_h}" rx="4.5" fill="none" stroke="{theme.get('pond_border', theme['border_strong'])}" stroke-width="1.25"/>

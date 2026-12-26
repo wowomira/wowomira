@@ -859,7 +859,8 @@
       ctx.fillStyle = th.muted;
       ctx.font = "8.2px 'JetBrains Mono',Consolas,monospace";
       ctx.textAlign = "right";
-      ctx.fillText("© wowomira · 等我半盏茶", POND.x + POND.w - 10, POND.y + POND.h - 7);
+      const ownerMark = (this.data && this.data.owner) ? this.data.owner : "yuan su";
+      ctx.fillText(`© ${ownerMark} · 等我半盏茶`, POND.x + POND.w - 10, POND.y + POND.h - 7);
       ctx.restore();
 
       ctx.restore(); // End pond clip

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="364" viewBox="0 0 880 364" role="img" aria-label="Teahouse Profile &amp; Desk Artifacts">
-  <metadata>© wowomira (等我半盏茶) · Original Visual Assets · All Rights Reserved. Unauthorized copying, redistribution, or commercial use is prohibited.</metadata>
+  <metadata>© yuan su (等我半盏茶) · Original Visual Assets · All Rights Reserved. Unauthorized copying, redistribution, or commercial use is prohibited.</metadata>
   <defs>
     <style>svg, text, tspan, image, g, rect, path { user-select: none; -webkit-user-select: none; -moz-user-select: none; -webkit-user-drag: none; pointer-events: none; }</style>
     <linearGradient id="bg_about_light" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -34,7 +34,7 @@
 
   <!-- Left Column: Teahouse Profile -->
   <text x="24" y="30" fill="#616660" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10.4" font-weight="600" letter-spacing="1.1">NO.01 // TEAHOUSE PROFILE</text>
-  <text x="24" y="57" fill="#151817" font-family="'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', Georgia, serif" font-size="20.5" font-weight="700" letter-spacing="0.9">等我半盏茶 · Wowo Mira</text>
+  <text x="24" y="57" fill="#151817" font-family="'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', Georgia, serif" font-size="20.5" font-weight="700" letter-spacing="0.9">等我半盏茶 · yuan su</text>
   <text x="24" y="80" fill="#484D4A" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="12.4">偏爱极简实用与东方机能美学的独立折腾者，把日常繁琐的流程</text><text x="24" y="99" fill="#484D4A" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif" font-size="12.4">做成顺手的小工具。</text>
 
   <!-- Crisp structural divider -->

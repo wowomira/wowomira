@@ -7,7 +7,7 @@
 [meta]
 username = "wowomira"
 display_name = "等我半盏茶"
-handle = "Wowo Mira"
+handle = "yuan su"
 timezone_offset_hours = 8
 banner_alt = "等我半盏茶 Hero Banner"
 
@@ -45,7 +45,7 @@ seal_chars = "茶室"
 
 [about]
 code = "NO.01 // TEAHOUSE PROFILE"
-title = "等我半盏茶 · Wowo Mira"
+title = "等我半盏茶 · yuan su"
 subtitle = "偏爱极简实用与东方机能美学的独立折腾者，把日常繁琐的流程做成顺手的小工具。"
 quote_zh = "「偷得浮生半盏茶，手边工具皆自造。」"
 quote_en = "Simple is better than complex. Spoken is better than silent."
@@ -68,7 +68,7 @@ desc = "折腾素绢青冥 UI 与像素看板宠，同时保持每日口语输�
 [standee]
 code = "ARCHIVE // OC-01"
 vertical_caption = "等我半盏茶"
-footer_tag = "MIRA · STANDING"
+footer_tag = "YUAN SU · STANDING"
 image_path = "assets/embed/oc-standee-embed.png"
 
 [toolbox]
