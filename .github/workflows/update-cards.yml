@@ -2,7 +2,7 @@ name: Update Dual-Theme Profile Cards
 
 on:
   schedule:
-    - cron: "30 0 * * *"
+    - cron: "0 */2 * * *"
   workflow_dispatch:
   push:
     branches:
@@ -33,7 +33,7 @@ jobs:
 
       - name: Generate BanZhanCha dual-theme SVG suite
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           python scripts/generate_cards.py \
             --config config/profile.toml \
