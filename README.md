@@ -38,47 +38,8 @@
 
 <img alt="Toolbox & Tech Stack" src="https://wowomira.github.io/wowomira/assets/generated/toolbox-light.svg" width="100%" />
 
-<!-- 3. 卷三 · 藏书阁（2×2 满格 Bento：3 公开仓置顶 + 1 工程档案卡） -->
-<img alt="卷三 · 藏书阁" src="https://wowomira.github.io/wowomira/assets/generated/divider-03-light.svg" width="100%" />
-
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <a href="https://github.com/wowomira/pc-check">
-        <img alt="pc-check" src="https://wowomira.github.io/wowomira/assets/generated/project-pc-check-light.svg" width="100%" />
-      </a>
-    </td>
-    <td width="50%" align="center">
-      <a href="https://github.com/wowomira/net-assistant">
-        <img alt="net-assistant" src="https://wowomira.github.io/wowomira/assets/generated/project-net-assistant-light.svg" width="100%" />
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <a href="https://github.com/wowomira/wowomira.github.io">
-        <img alt="wowomira.github.io" src="https://wowomira.github.io/wowomira/assets/generated/project-wowomira.github.io-light.svg" width="100%" />
-      </a>
-    </td>
-    <td width="50%" align="center">
-      <img alt="ai-workspace-kb (Local Lab)" src="https://wowomira.github.io/wowomira/assets/generated/project-ai-workspace-kb-light.svg" width="100%" />
-    </td>
-  </tr>
-</table>
-
-<!-- 4. 卷四 · 笔耕录（实时统计双卡 + 中式动态锦鲤游墨池） -->
-<img alt="卷四 · 笔耕录" src="https://wowomira.github.io/wowomira/assets/generated/divider-04-light.svg" width="100%" />
-
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <img alt="GitHub Overview" src="https://wowomira.github.io/wowomira/assets/generated/stats-light.svg" width="100%" />
-    </td>
-    <td width="50%" align="center">
-      <img alt="Most Used Languages" src="https://wowomira.github.io/wowomira/assets/generated/langs-light.svg" width="100%" />
-    </td>
-  </tr>
-</table>
+<!-- 3. 卷三 · 笔耕录（中式动态锦鲤游墨池） -->
+<img alt="卷三 · 笔耕录" src="https://wowomira.github.io/wowomira/assets/generated/divider-03-light.svg" width="100%" />
 
 <a href="https://wowomira.github.io/wowomira/preview/">
 <img alt="锦鲤游墨池 · Contribution Pond" src="https://wowomira.github.io/wowomira/assets/generated/koi-pond-light.svg" width="100%" />

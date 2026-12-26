@@ -128,7 +128,7 @@ seal_chars = "鱼乐"
 items = [
   { id = "01", zh = "卷一 · 茶室名帖", en = "ABOUT & TEAHOUSE" },
   { id = "02", zh = "卷二 · 案头器物", en = "TOOLBOX & STACK" },
-  { id = "03", zh = "卷三 · 藏书阁", en = "FEATURED WORKS" },
+  { id = "03", zh = "卷三 · 笔耕录", en = "CHRONICLE & ACTIVITY" },
   { id = "04", zh = "卷四 · 笔耕录", en = "CHRONICLE & ACTIVITY" },
 ]
 
