@@ -7,7 +7,7 @@
 
 <!-- 0.5 定制导航与茶室状态铭牌（VPS 新域名上线后在 config/profile.toml 填入 site_value 与 site_url，并给 SITE 铭牌和下方门帖包上 <a>） -->
 <p align="center">
-  <img alt="Personal Site" src="https://wowomira.github.io/wowomira/assets/generated/badge-site-light.svg" height="28" />&nbsp;
+  <img alt="Personal Site" src="https://wowomira.github.io/wowomira/assets/generated/badge-site-light.svg?v=2" height="28" />&nbsp;
   <a href="mailto:daiyijieroz@outlook.com">
     <img alt="Email" src="https://wowomira.github.io/wowomira/assets/generated/badge-email-light.svg" height="28" />
   </a>&nbsp;
