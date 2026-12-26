@@ -88,7 +88,7 @@
   <!-- Colophon copy -->
   <text x="110" y="40" fill="#EFF4FB" font-family="'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', Georgia, serif" font-size="15" font-weight="700" letter-spacing="0.7">茶凉了再续半盏，欢迎顺手留个 Star 或发邮件聊聊。</text>
   <text x="110" y="62" fill="#A8B7CE" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11.2" font-style="italic">A name, a trace, and whatever remains unfinished.</text>
-  <text x="110" y="81" fill="#8797B2" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="600" letter-spacing="0.85">BANZHANCHA SYSTEM // AUTO-BUILT  ·  SYNC 2026-12-26</text>
+  <text x="110" y="81" fill="#8797B2" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="600" letter-spacing="0.85">BANZHANCHA SYSTEM // AUTO-BUILT  ·  SYNC 2026-12-27</text>
 
   <!-- Right Han Seal -->
   <line x1="790" y1="20" x2="790" y2="82" stroke="rgba(138,178,218,0.26)" stroke-width="1.1"/>
