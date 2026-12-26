@@ -5,7 +5,7 @@
 # ==========================================================================
 
 [meta]
-username = "wowomira"
+username = "yuansuu"
 display_name = "等我半盏茶"
 handle = "yuan su"
 timezone_offset_hours = 8
@@ -110,13 +110,6 @@ repo = "net-assistant"
 badge = "PUBLIC"
 fallback_desc = "网维助手 0.10.0：完整协作源码、接口契约、测试与 Windows 离线资源包。"
 custom_desc = "网维助手 0.10.0：完整协作源码、接口契约与 Windows 离线资源包。"
-
-[[projects.public_repos]]
-index = "03"
-repo = "wowomira.github.io"
-badge = "PUBLIC"
-fallback_desc = "Fragments, notes, and unfinished things."
-custom_desc = "个人数字客厅与片段笔记站 · Fragments, notes, and unfinished things."
 
 [[projects.lab_cards]]
 index = "04"

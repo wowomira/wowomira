@@ -62,8 +62,8 @@ class TestProfileGenerator(unittest.TestCase):
                 offline=True,
                 today_override=dt.date(2026, 12, 26),
             )
-            # 20 components (including portal & koi-pond) * 2 themes = 40 SVGs
-            self.assertEqual(len(written), 40)
+            # 19 components (including portal & koi-pond) * 2 themes = 38 SVGs
+            self.assertEqual(len(written), 38)
 
             light_files = sorted(p.name for p in written if p.name.endswith("-light.svg"))
             dark_files = sorted(p.name for p in written if p.name.endswith("-dark.svg"))
